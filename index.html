@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Presentasi interaktif Diklat Inovasi Pembelajaran Berbasis Game Edukasi: bikin game edukasi dengan AI.">
+<title>Bikin Game Edukasi dengan AI</title>
+<link rel="icon" href="assets/img/buki.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="hud">
+    <div class="cap me"><img src="assets/img/foto.webp" alt=""><span id="hudName">Tretan Jamal</span></div>
+    <div class="cap lvl"><span id="hudLvl">Layar judul</span></div>
+    <div class="cap" title="Kemajuan presentasi" style="padding-left:1rem"><span>XP</span><div class="xpbar"><i id="xpFill"></i></div><span id="xpTxt">0/13</span></div>
+    <div class="cap" title="Koin" id="hudCoin"><svg class="ic"><use href="#i-coin"/></svg><b id="coinN">0</b></div>
+    <div class="cap" title="Lencana" id="hudBadge"><svg class="ic"><use href="#i-star"/></svg><b id="badgeN">0</b><span id="badgeT">/9</span></div>
+  </header>
+
+  <main id="stage">
+    <div class="layer l-cloud"></div>
+    <div class="layer l-far"></div>
+    <div class="layer l-near"></div>
+
+    <section class="slide" id="s-mulai" aria-label="Layar judul">
+      <div class="wrap s0">
+        <div class="head">
+          <div class="titlebox">
+            <img class="mascot bob" src="assets/img/buki-cheer.svg" alt="Buki, maskot buku">
+            <div>
+              <p class="greet" id="greet">Selamat datang, Bapak/Ibu guru!</p>
+              <h1 class="logo">Bikin Game Edukasi</h1>
+              <p class="logo2" id="evName"></p>
+              <div class="startbox">
+                <button class="btn gold big startbtn" data-go="1" data-start><span class="pl" aria-hidden="true"></span>Mulai main</button>
+                <p class="small maphint">atau klik titik di peta untuk melompat ke level mana pun</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mapbox"><svg id="map" role="img" aria-label="Peta level presentasi"></svg></div>
+        <div class="host"><img src="assets/img/foto.webp" alt="Foto narasumber"><div class="plate"><b id="plateName"></b><span>Narasumber Digitalisasi Pembelajaran</span></div></div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-lobby" aria-label="Lobby">
+      <div class="wrap grid2">
+        <article class="panel hero">
+          <div class="portrait"><img src="assets/img/foto.webp" alt="Foto narasumber"><span class="tag gold lv">Pemain 1</span></div>
+          <div>
+            <span class="tag">Narasumber</span>
+            <h2 id="p1name" style="margin-top:.45rem"></h2>
+            <p class="nick">Panggil saja <b id="p1nick"></b></p>
+            <ul class="roles" id="p1roles"></ul>
+            <div class="stats" id="p1stats"></div>
+            <p class="small" style="margin-top:.5rem">Karya di <span class="siteTxt"></span>.</p>
+          </div>
+        </article>
+        <article class="panel">
+          <span class="tag red">Pemain 2: Bapak/Ibu</span>
+          <h2 style="margin:.5rem 0 .3rem">Seberapa akrab dengan AI?</h2>
+          <p class="lead">Angkat tangan, saya hitung. Tidak ada jawaban salah.</p>
+          <div id="poll" style="margin-top:.6rem"></div>
+          <p class="small" id="pollTot" style="margin-top:.4rem"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide" id="s-cv" aria-label="CV">
+      <div class="wrap cvw">
+        <div class="panel cvhead">
+          <img class="cvfoto" src="assets/img/foto.webp" alt="Foto narasumber">
+          <div class="cvid"><span class="tag gold">Profil pemain</span><h2 id="cvName"></h2><p id="cvNick"></p></div>
+          <div class="cvdampak" id="cvDampak"></div>
+          <div class="cvqr"><img src="assets/img/qr-cv.svg" alt="Kode QR menuju yukmain.id/cv"><a class="qrlink" href="https://yukmain.id/cv" target="_blank" rel="noopener">yukmain.id/cv</a><span>CV lengkap</span></div>
+        </div>
+        <div class="cvnav"><div class="cvtabs" id="cvTabs" role="tablist"></div><span class="cvhint" id="cvHint"></span></div>
+        <div class="panel cvbody" id="cvBody"></div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-yukmain" aria-label="YukMain.id">
+      <div class="wrap ym">
+        <div class="panel browser">
+          <div class="bbar"><i></i><i></i><i></i><span class="url">https://yukmain.id</span></div>
+          <div class="ymhero"><span class="ymlogo" id="ymLogo"></span><div><h2>Yuk Main</h2><p>Portal game edukasi, media pembelajaran interaktif, dan lab maya buatan guru Indonesia. Gratis untuk PAUD sampai SMA, bisa dimainkan di HP, laptop, maupun papan interaktif tanpa instal dan tanpa login.</p></div></div>
+          <div class="ymstats" id="ymStats"></div>
+          <div class="ymgames" id="ymGames"></div>
+        </div>
+        <div class="ymside">
+          <div class="panel qrcard"><img src="assets/img/qr-yukmain.svg" alt="Kode QR menuju yukmain.id"><div><b>Pindai dan coba!</b><span>yukmain.id</span></div></div>
+          <div class="panel ymfitp"><span class="tag">Fitur untuk kelas</span><div class="ymfit" id="ymFit"></div></div>
+          <div class="panel cta"><svg class="ic"><use href="#i-trophy"/></svg><p><b>Game buatan Bapak/Ibu hari ini bisa tayang di sini.</b> Kirim lewat menu Ajukan Karya; pengelola meninjau dulu sebelum tayang.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-taneyan" aria-label="Taneyan">
+      <div class="wrap ym tn">
+        <div class="panel browser">
+          <div class="bbar"><i></i><i></i><i></i><span class="url">https://yukmain.id/taneyan</span></div>
+          <div class="tnhero">
+            <div class="tnbrand"><img src="assets/img/tn/lambang.svg" alt=""><div><b>Taneyan</b><span>Tempat Aneka Karya Pembelajaran</span></div></div>
+            <h2>Halaman bersama karya guru Sampang</h2>
+            <p>Gim edukasi, video, dan perencanaan pembelajaran mendalam buatan guru PAUD, SD, dan SMP dari 14 kecamatan. Satu rumah mewakili satu kecamatan; jendelanya menyala sesuai jumlah karya yang terbit.</p>
+          </div>
+          <div class="ymstats tnstats" id="tnStats"></div>
+          <div class="tnmid">
+            <div><h3 class="tnh">Tiga jenis karya dalam satu tempat</h3><div class="tnjenis" id="tnJenis"></div></div>
+            <div><h3 class="tnh">Menurut mata pelajaran</h3><div class="tnmapel" id="tnMapel"></div></div>
+          </div>
+          <div class="tnbaru"><h3 class="tnh">Baru terbit</h3><div class="tnnew" id="tnNew"></div></div>
+        </div>
+        <div class="ymside">
+          <div class="panel tnqr2"><img src="assets/img/qr-taneyan.svg" alt="Kode QR menuju yukmain.id/taneyan"><div><b>Pindai dan jelajahi!</b><p>Gim, video, dan perencanaan pembelajaran buatan guru Sampang.</p></div><span class="tnurl">yukmain.id/taneyan</span></div>
+          <div class="panel ymfitp"><span class="tag tntag">Dari ruang kelas ke seluruh kabupaten</span><div class="tnalur" id="tnAlur"></div></div>
+          <div class="panel cta tncta"><svg class="ic"><use href="#i-trophy"/></svg><p><b>Game buatan hari ini bisa terbit di Taneyan.</b> Kirim, dikurasi dengan rubrik, lalu dipakai rekan guru di kecamatan lain. Bisa dibuka di HP walau tanpa internet.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-main" aria-label="Level 1">
+      <div class="wrap">
+        <div class="head"><div><h2>Main dulu: duel dua layar</h2><p class="lead">Layar dibagi dua. Tim Merah menjawab di kiri, Tim Biru di kanan, bersamaan. Benar +10, yang lebih cepat +5.</p></div></div>
+        <div class="duelbar" id="board"></div>
+        <div class="duel" id="qStage"></div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-misi" aria-label="Misi hari ini">
+      <div class="wrap">
+        <div class="head"><div><h2>Misi hari ini</h2><p class="lead">Setelah pemanasan tadi, inilah yang akan kita pelajari dan bawa pulang. Setiap misi tercentang otomatis saat levelnya dilewati.</p></div></div>
+        <div class="misig">
+          <div class="panel misiutama">
+            <span class="tag gold">Misi utama</span>
+            <h3 id="misiMain"></h3>
+            <div class="hadiah"><p class="small">Yang dibawa pulang</p><div id="misiHadiah"></div></div>
+            <div class="bekal"><p class="small">Bekal yang perlu disiapkan</p><div id="misiBekal"></div></div>
+          </div>
+          <div class="misisub" id="misiSub"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-unsur" aria-label="Level 2">
+      <div class="wrap s3">
+        <div>
+          <h2 class="onsky">Apa yang membuatnya game?</h2>
+          <p class="lead onsky" style="margin-top:.35rem">Empat ciri game menurut Jane McGonigal (<i>Reality Is Broken</i>, 2011). Ketuk kartunya untuk membalik.</p>
+          <div class="flips" id="chests"></div>
+        </div>
+        <div class="panel loopp">
+          <span class="tag">Contoh: Sortir Sampah, IPAS kelas 4</span>
+          <svg id="loopSvg" viewBox="0 0 420 420" role="img" aria-label="Loop inti game"></svg>
+          <div class="looptxt" id="loopTxt"></div>
+          <p class="small" style="margin-top:.45rem">Buat putarannya pendek: umpan balik terasa dalam hitungan detik.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-menu" aria-label="Level 3">
+      <div class="wrap">
+        <div class="head"><div><h2>Jenis game</h2><p class="lead">Empat belas mekanik yang cocok untuk hampir semua mapel. Pilih, lalu mainkan contohnya. Di babak Boss tersedia 22 genre siap prompt.</p></div></div>
+        <div class="s4">
+          <div class="glist" id="glist"></div>
+          <div id="demo" class="phone" aria-live="polite"></div>
+          <div class="panel info" id="ginfo"></div>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="slide" id="s-manfaat" aria-label="Level 4">
+      <div class="wrap">
+        <div class="head"><div><h2>Kenapa game? Mitos atau fakta</h2><p class="lead">Tebak bersama: angkat tangan kanan untuk Fakta, tangan kiri untuk Mitos. Lalu buka jawabannya.</p></div><div class="mscore" id="mscore"></div></div>
+        <div class="myths" id="myths"></div>
+        <div class="modehead"><h3>Tiga cara memainkannya di kelas</h3></div>
+        <div class="modes" id="modes"></div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-bloom" aria-label="Level 5">
+      <div class="wrap">
+        <div class="head"><div><h2>Dari tujuan ke mekanik</h2><p class="lead">Pilih tingkat tujuan pembelajaran (taksonomi Bloom revisi, Anderson dan Krathwohl, 2001). Mekanik yang tepat membuat materi menjadi aturan main.</p></div></div>
+        <div class="bloom">
+          <div class="stairs" id="bsteps" role="group" aria-label="Tingkat tujuan"></div>
+          <div class="panel bdet" id="bdet"></div>
+        </div>
+        <div class="panel rule"><svg class="ic"><use href="#i-star"/></svg><p><b>Aturan emas: materi = aturan main.</b> Uji sederhana: bila materinya dihapus, apakah game masih bisa dimainkan? Kalau masih bisa, materinya baru ditempel, belum menyatu.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-flow" aria-label="Level 6">
+      <div class="wrap">
+        <div class="head"><div><h2>Seimbang dan seru</h2><p class="lead">Game terasa seru saat tantangan sebanding dengan kemampuan murid. Inilah zona flow (Csikszentmihalyi, 1990).</p></div></div>
+        <div class="grid2 flowg">
+          <div class="panel">
+            <span class="tag">Geser dan temukan zona flow</span>
+            <svg id="flowSvg" viewBox="0 0 400 260" role="img" aria-label="Grafik tantangan dan kemampuan"></svg>
+            <div class="sliders">
+              <label class="f">Tantangan game<input type="range" id="fTan" min="0" max="100"></label>
+              <label class="f">Kemampuan murid<input type="range" id="fKem" min="0" max="100"></label>
+            </div>
+            <p class="flowtxt" id="flowTxt"></p>
+          </div>
+          <div class="panel">
+            <span class="tag gold">Juice: bumbu rasa</span>
+            <h3 style="margin:.45rem 0 .2rem">Jawaban sama, rasa berbeda</h3>
+            <p class="small">Nyalakan juice, lalu tekan Jawab. Bandingkan rasanya.</p>
+            <div class="row" style="margin:.6rem 0"><button class="btn" id="jToggle" aria-pressed="false">Juice: mati</button><button class="btn green" id="jTry">Jawab benar</button></div>
+            <div class="jbox" id="jBox"><span class="jscore">Skor <b id="jScore">0</b></span><div class="jbtn" id="jBtn">Jawaban: herbivora</div></div>
+            <div class="chips static" id="jList"></div>
+            <p class="small" style="margin-top:.5rem">Tulis di prompt: tombol memantul, partikel saat benar, getar ringan saat salah, angka skor melayang, efek suara.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-motiv" aria-label="Level 7">
+      <div class="wrap">
+        <div class="head"><div><h2>Tiga bahan bakar motivasi</h2><p class="lead">Murid mau terus bermain bila tiga kebutuhan dasarnya terpenuhi (teori determinasi diri, Ryan dan Deci, 2000). Pasang fitur game, lalu lihat tangki mana yang terisi.</p></div><div class="mscore" id="mvScore"></div></div>
+        <div class="motivg">
+          <div class="tanks" id="mvTanks"></div>
+          <div class="mvcards" id="mvCards"></div>
+        </div>
+        <div class="panel rule warn"><svg class="ic"><use href="#i-heart"/></svg><p><b>Pembunuh motivasi:</b> hukuman berat saat salah, papan peringkat yang mempermalukan murid paling bawah, dan batas waktu yang terlalu ketat. Ganti dengan coba lagi, skor tim, dan waktu yang longgar.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-umpan" aria-label="Level 8">
+      <div class="wrap">
+        <div class="head"><div><h2>Umpan balik yang mendidik</h2><p class="lead">Murid menjawab salah. Apa yang ditampilkan game? Bandingkan tiga tingkat umpan balik (Shute, 2008) dan lihat berapa banyak yang dipelajari murid.</p></div></div>
+        <div class="fbg">
+          <div class="panel fbgame">
+            <div class="fblv" id="fbLv" role="group" aria-label="Tingkat umpan balik"></div>
+            <div class="fbscreen" id="fbScreen"></div>
+            <div class="fbmeter"><span>Yang dipelajari murid</span><div class="bar"><i id="fbBar"></i></div></div>
+            <p class="fbw" id="fbWhy"></p>
+          </div>
+          <div class="fbside">
+            <div class="panel"><span class="tag">Ciri umpan balik yang baik</span><div class="fbciri" id="fbCiri"></div></div>
+            <div class="panel fbp"><span class="tag gold">Tempel di prompt</span><pre class="code" id="fbPrompt"></pre><button class="btn gold" id="fbCopy">Salin kalimat ini</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-refleksi" aria-label="Level 9">
+      <div class="wrap">
+        <div class="head"><div><h2>Main, lalu refleksi</h2><p class="lead">Belajar terjadi saat murid memaknai pengalaman bermainnya (siklus belajar dari pengalaman, Kolb, 1984). Sisihkan 5 menit sesudah bermain untuk empat langkah ini.</p></div></div>
+        <div class="reflg">
+          <div class="panel reflcycle"><svg id="rfSvg" viewBox="0 0 400 400" role="img" aria-label="Siklus refleksi"></svg></div>
+          <div class="panel rfdet" id="rfDet"></div>
+          <div class="panel rfcase" id="rfCase"></div>
+        </div>
+        <div class="rftime"><div class="rt main"><b>15 menit</b><span>Main</span></div><div class="rt ref"><b>5 menit</b><span>Refleksi</span></div></div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-prompt" aria-label="Level 10">
+      <div class="wrap">
+        <div class="head"><div><h2>Resep prompt: tujuh bahan</h2><p class="lead">Nyalakan dan matikan bahan untuk melihat apa yang terjadi bila satu bahan hilang.</p></div></div>
+        <div class="ings" id="ings"></div>
+        <div class="s5b">
+          <div class="panel"><span class="tag">Prompt yang terbentuk</span><div class="recipe" id="recipe"></div><div class="row"><button class="btn gold" id="copyRecipe">Salin prompt ini</button><span class="small">Contoh untuk IPAS kelas 4.</span></div></div>
+          <div class="panel"><span class="tag gold">Kekuatan prompt</span><div class="meter" id="meter"></div><p class="meterTxt" id="meterTxt"></p><ul class="miss" id="miss" style="margin-top:.5rem"></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-alur" aria-label="Level 11">
+      <div class="wrap">
+        <div class="head"><div><h2>Alur kerja bersama AI</h2><p class="lead">Enam pos, sekitar 30 sampai 45 menit dari ide sampai dimainkan di kelas.</p></div></div>
+        <div class="panel">
+          <div class="road" id="road"><div class="rline"><i id="rfill"></i></div><div class="rst" id="rst"></div><span id="roadBuki"><img src="assets/img/buki.svg" alt=""></span></div>
+        </div>
+        <div class="panel rdet" id="rdet"></div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-cek" aria-label="Level 12">
+      <div class="wrap grid2 cekg">
+        <div class="panel">
+          <span class="tag">Kartu uji main</span>
+          <h2 style="margin:.4rem 0 .15rem">Cek dulu sebelum ke kelas</h2>
+          <p class="small">Minta 3 murid mencoba tanpa dibantu, lalu beri bintang. Nilai awal hanya contoh.</p>
+          <div id="score" style="margin-top:.4rem"></div>
+          <div class="grade" id="grade"></div>
+        </div>
+        <div class="panel fixp">
+          <span class="tag red">Ada masalah? Bilang ke AI</span>
+          <h2 style="margin:.4rem 0 .15rem">Prompt perbaikan</h2>
+          <p class="small">Pilih masalahnya. Satu permintaan per pesan.</p>
+          <div class="fxout" id="fxout"></div>
+          <div class="fixes" id="fixes"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-boss" aria-label="Boss">
+      <div class="bosslock" id="bossLock" hidden>
+        <form class="panel lockcard" id="bossLockForm">
+          <img src="assets/img/boss.svg" alt="" class="lockboss">
+          <span class="tag red">Babak Boss terkunci</span>
+          <h3>Masukkan kode dari narasumber</h3>
+          <p class="small">Kode dibagikan saat sesi praktik dimulai.</p>
+          <input id="bossCodeIn" autocomplete="off" spellcheck="false" aria-label="Kode babak Boss" placeholder="Ketik kode di sini">
+          <p class="pwerr" id="bossCodeErr" aria-live="polite"></p>
+          <button class="btn gold big" type="submit">Buka babak Boss</button>
+        </form>
+      </div>
+      <div class="wrap bosswrap">
+        <div class="bosstop">
+          <div class="head"><div><h2>Boss: rancang game-mu</h2><p class="lead">Setiap isian melukai Si Detik. Prompt yang terbentuk meminta game 16:9 kelas studio dalam satu file HTML.</p></div></div>
+          <div class="panel arena" id="arena">
+            <div class="boss" id="boss"><img id="bossImg" src="assets/img/boss.svg" alt="Si Detik, monster jam"></div>
+            <div class="bars"><div class="hpl"><span>Si Detik</span><span id="hpPct">100%</span></div><div class="hp"><i id="hp" style="width:100%"></i></div></div>
+            <div class="tline">
+              <div class="bars" style="flex:1 1 8rem"><div class="hpl"><span>Waktu praktik</span></div><div class="hp time"><i id="tBar" style="width:100%"></i></div></div>
+              <div class="ttime" id="tTime">10:00</div>
+              <div class="tbtn"><button class="btn" data-t="300">5 m</button><button class="btn" data-t="600">10 m</button><button class="btn" data-t="900">15 m</button><button class="btn green" id="tGo">Mulai</button><button class="btn" id="tReset">Ulang</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="bossg">
+          <div class="panel form">
+            <label class="f">Mata pelajaran<input id="f-mapel"></label>
+            <label class="f">Kelas<input id="f-kelas"></label>
+            <label class="f full">Tujuan pembelajaran<textarea id="f-tp" rows="2"></textarea></label>
+            <label class="f">Genre game <small>(22)</small><select id="f-jenis"></select></label>
+            <label class="f">Tema atau tokoh<input id="f-tema"></label>
+            <p class="f full gdesc" id="gDesc"></p>
+            <label class="f">Gaya visual<select id="f-gaya"></select></label>
+            <label class="f">Panjang<select id="f-level"></select></label>
+            <label class="f full">Umpan balik dan nilai<select id="f-umpan"></select></label>
+          </div>
+          <div class="panel form">
+            <div class="f full"><span>Cara main di kelas</span><div class="mpick" id="f-mode" role="group" aria-label="Cara main di kelas"></div></div>
+            <label class="f full">Materi <small>(satu per baris; boleh kosong)</small><textarea id="f-materi" rows="3"></textarea></label>
+            <div class="f full"><span>Fitur tambahan</span><div class="chips" id="f-fit" role="group" aria-label="Fitur tambahan"></div></div>
+            <label class="f full">Instruksi tambahan <small>(custom prompt)</small><textarea id="f-custom" rows="2" placeholder="Contoh: Tokoh utamanya kucing oranye bernama Si Oren. Tambahkan mode dua pemain."></textarea></label>
+            <div class="row full"><button class="btn blue" id="gacha">Putar ide acak</button></div>
+          </div>
+          <div class="panel pbox">
+            <div class="cart" id="cartLbl"></div>
+            <div class="row" style="justify-content:space-between"><span class="tag" id="pTag">Prompt studio, siap tempel</span><span class="small" id="pLen"></span></div>
+            <pre class="code tall" id="bossOut"></pre><textarea class="code tall" id="bossEdit" hidden aria-label="Edit prompt manual" spellcheck="false"></textarea>
+            <p class="small manual" id="manNote" hidden>Diedit manual. Formulir tidak dipakai sampai Anda menekan Kembalikan.</p>
+            <div class="row pbtn"><button class="btn gold" id="copyBoss">Salin prompt</button><button class="btn" id="editBoss">Edit manual</button><button class="btn" id="autoBoss" hidden>Kembalikan</button><button class="btn" id="dlBoss">Unduh .txt</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-selesai" aria-label="Selesai">
+      <div class="wrap">
+        <div class="endtop">
+          <div class="endart"><svg class="ic bob"><use href="#i-trophy"/></svg><img src="assets/img/buki-cheer.svg" alt=""></div>
+          <div><h1 class="logo">Level selesai!</h1><p class="lead onsky" style="margin-top:.5rem">Terima kasih, Bapak/Ibu. Game pertama tidak harus sempurna. Yang penting dimainkan murid di kelas.</p></div>
+          <div class="coinbig"><span>Koin kelas</span><b><svg class="ic"><use href="#i-coin"/></svg><span id="endCoin">0</span></b></div>
+        </div>
+        <div class="take">
+          <div class="panel"><span class="n">1</span><p>Mulai dari tujuan belajar, bukan dari alat.</p></div>
+          <div class="panel"><span class="n">2</span><p>Prompt yang lengkap, termasuk cara main di kelas.</p></div>
+          <div class="panel"><span class="n">3</span><p>Periksa isinya, uji ke murid, lalu perbaiki.</p></div>
+        </div>
+        <div><h3 class="onsky" style="margin-bottom:.55rem">Lencana yang terbuka</h3><div class="badges" id="badges"></div></div>
+        <div class="panel contact"><div class="me"><img src="assets/img/foto.webp" alt=""><div class="metxt"><p class="endwho"><b id="endName"></b><a class="elink cv" href="https://yukmain.id/cv" target="_blank" rel="noopener">yukmain.id/cv</a></p><p class="endask">Yuk, bagikan game buatan Bapak/Ibu agar dimainkan murid di sekolah lain:</p><span class="endlinks"><a id="endSite" class="elink ym" href="https://yukmain.id" target="_blank" rel="noopener"></a><a class="elink tn" href="https://yukmain.id/taneyan" target="_blank" rel="noopener">yukmain.id/taneyan</a></span></div></div><div class="row"><button class="btn" data-go="0">Kembali ke peta</button><button class="btn gold" id="replay">Main lagi</button></div></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="ground" aria-label="Menu presentasi">
+    <div class="dock">
+      <div class="bukiwrap"><button id="buki" aria-label="Tips dari Buki"><img src="assets/img/buki.svg" alt=""></button><div class="bubble" id="bubble" role="status"></div></div>
+      <div class="tabs" id="tabs"></div>
+      <div class="ctl">
+        <button class="ib" id="bPrev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="ib" id="bNext" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="ib" id="bMap" aria-label="Daftar level (M)"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+        <button class="ib" id="bSet" aria-label="Atur acara"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+        <button class="ib" id="bMus" aria-label="Musik latar" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+        <button class="ib" id="bSnd" aria-label="Efek suara"></button>
+        <button class="ib" id="bFs" aria-label="Layar penuh (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<div id="gate" role="dialog" aria-modal="true" aria-label="Mulai presentasi">
+  <div class="gcard">
+    <img src="assets/img/buki-cheer.svg" alt="">
+    <h1 class="logo">Bikin Game Edukasi</h1>
+    <p class="logo2" id="gateEv"></p>
+    <p class="gsub">Tampilan terbaik dalam layar penuh. Tekan F kapan saja untuk masuk atau keluar.</p>
+    <div class="row" style="justify-content:center"><button class="btn gold big" id="gateFs">Masuk layar penuh</button><button class="btn" id="gateGo">Lanjut tanpa layar penuh</button></div>
+  </div>
+</div>
+<div id="wipe" aria-hidden="true"><div class="wl"></div><div class="wr"></div><div id="wcard"><img src="assets/img/buki-cheer.svg" alt=""><div><b id="wNum"></b><span id="wTitle"></span></div></div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" aria-live="polite"></div>
+
+<dialog id="dlgQr" class="qrz" aria-label="Kode QR diperbesar"><img alt=""><p class="qrzurl"></p><p class="small">Klik di mana saja atau tekan Esc untuk menutup.</p></dialog>
+<dialog id="dlgPw" aria-label="Kata sandi pengaturan">
+  <form class="pwf" id="pwForm" method="dialog">
+    <h3>Pengaturan terkunci</h3>
+    <p class="small">Masukkan kata sandi untuk mengubah pengaturan acara.</p>
+    <input type="password" id="pwIn" autocomplete="off" aria-label="Kata sandi">
+    <p class="pwerr" id="pwErr" aria-live="polite"></p>
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="pwCancel">Batal</button><button type="submit" class="btn gold" id="pwOk">Buka</button></div>
+  </form>
+</dialog>
+<dialog id="dlgSet" aria-label="Atur acara">
+  <h2>Atur acara</h2>
+  <div class="form">
+    <label class="f full">Nama acara<input id="s-ev"></label>
+    <label class="f">Nama narasumber<input id="s-nm"></label>
+    <label class="f">Nama panggilan<input id="s-nick"></label>
+    <label class="f full">Peran <small>(satu baris satu peran)</small><textarea id="s-roles" rows="3"></textarea></label>
+    <label class="f">Angka karya <small>(angka lalu keterangan per baris)</small><textarea id="s-stats" rows="4"></textarea></label>
+    <label class="f">Situs<input id="s-site"></label>
+    <label class="f">Kode babak Boss<input id="s-code" autocomplete="off"></label>
+  </div>
+  <div class="row" style="justify-content:space-between"><button class="btn" id="sReset">Hapus progres</button><div class="row"><button class="btn" id="sCancel">Batal</button><button class="btn gold" id="sSave">Simpan</button></div></div>
+</dialog>
+
+<dialog id="dlgMap" aria-label="Daftar level">
+  <h2>Pilih level</h2>
+  <div class="mapgrid" id="mapList"></div>
+  <p class="keys">Tombol: panah kiri/kanan untuk pindah, angka 0 sampai 9 untuk melompat, M untuk daftar ini, F untuk layar penuh.</p>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="mClose">Tutup</button></div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/demos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

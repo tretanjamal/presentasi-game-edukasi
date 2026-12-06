@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="bd" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9a5c"/><stop offset=".6" stop-color="#f0435a"/><stop offset="1" stop-color="#b8203f"/></radialGradient>
+    <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f0a500"/></linearGradient>
+    <radialGradient id="fc" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3e6cf"/></radialGradient>
+  </defs>
+  <ellipse cx="120" cy="228" rx="78" ry="9" fill="#0b1a4a" opacity=".2"/>
+  <rect x="72" y="190" width="22" height="30" rx="10" fill="#7c1730"/>
+  <rect x="146" y="190" width="22" height="30" rx="10" fill="#7c1730"/>
+  <ellipse cx="80" cy="221" rx="22" ry="10" fill="#4a0f24"/>
+  <ellipse cx="160" cy="221" rx="22" ry="10" fill="#4a0f24"/>
+  <path d="M120 28v-14" stroke="#4a0f24" stroke-width="8" stroke-linecap="round"/>
+  <rect x="98" y="8" width="44" height="12" rx="6" fill="url(#gd)"/>
+  <path d="M30 70 A36 36 0 0 1 82 26 Z" fill="url(#gd)" stroke="#c98500" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M210 70 A36 36 0 0 0 158 26 Z" fill="url(#gd)" stroke="#c98500" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M34 134 C10 132 4 150 12 164" fill="none" stroke="#c42a48" stroke-width="16" stroke-linecap="round"/>
+  <path d="M206 134 C230 132 236 150 228 164" fill="none" stroke="#c42a48" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="12" cy="168" r="13" fill="#7c1730"/>
+  <circle cx="228" cy="168" r="13" fill="#7c1730"/>
+  <circle cx="120" cy="124" r="92" fill="url(#bd)"/>
+  <path d="M58 70 A82 82 0 0 1 120 40" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+  <circle cx="120" cy="132" r="62" fill="url(#fc)" stroke="#ffd9a8" stroke-width="6"/>
+  <g stroke="#c9b48f" stroke-width="5" stroke-linecap="round"><path d="M120 76v9M120 179v9M64 132h9M167 132h9M80 92l6 6M154 166l6 6M160 92l-6 6M86 166l-6 6"/></g>
+  <path d="M76 98 L108 110" stroke="#1b2559" stroke-width="10" stroke-linecap="round"/>
+  <path d="M164 98 L132 110" stroke="#1b2559" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="96" cy="124" rx="14" ry="13" fill="#fff" stroke="#1b2559" stroke-width="3"/>
+  <ellipse cx="144" cy="124" rx="14" ry="13" fill="#fff" stroke="#1b2559" stroke-width="3"/>
+  <circle cx="100" cy="127" r="7" fill="#1b2559"/>
+  <circle cx="140" cy="127" r="7" fill="#1b2559"/>
+  <circle cx="102" cy="124" r="2.4" fill="#fff"/>
+  <circle cx="142" cy="124" r="2.4" fill="#fff"/>
+  <path d="M86 152 Q120 182 154 152 Q120 166 86 152 Z" fill="#5a0f22"/>
+  <path d="M94 155 l6 8 6-6 6 7 6-7 6 7 6-7 6 6 6-8" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>
+</svg>
