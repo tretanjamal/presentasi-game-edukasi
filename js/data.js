@@ -133,6 +133,12 @@ GE.data = {
  TIPS: ['Satu game, satu tujuan belajar. Sisanya bisa jadi sekuel.','Minta panggung 16:9 agar game pas di proyektor dan HP yang dimiringkan.','AI bisa salah. Guru tetap pemeriksa materinya.','Untuk proyektor, minta tulisan yang sangat besar.','Petunjuk terbaik adalah level pertama yang sangat mudah.','Jawaban salah juga butuh umpan balik yang ramah.','Satu permintaan perbaikan per pesan. AI lebih teliti begitu.','Uji tautan game di HP sendiri sebelum dibagikan.'],
  DS: {ev:'Diklat Inovasi Pembelajaran Berbasis Game Edukasi',nm:'Jamaluddin',nick:'Tretan Jamal',roles:'Guru Bahasa Inggris, SMPN 2 Robatal, Sampang\nFasilitator digitalisasi pembelajaran, Direktorat SD Kemendikdasmen\nKontributor Sumber Belajar Ruang Murid\nKetua Komunitas Belajar Bersama',stats:'65 karya tayang\n13 kreator\n8 sekolah\n10 mata pelajaran',site:'yukmain.id',codeHash:'0f8a724ac7e1d091d5660715f251a9d1ba76766e9779741b789bf5ce1ce4df88',
   /* URL aplikasi web Apps Script (backend/Pengaturan.gs). Kosong = pengaturan hanya tersimpan di browser. */
+  /* kontak di tab Lobby dan Selesai */
+  kontak:[
+   {id:'ig',nm:'Instagram',h:'@tretanjamal',url:'https://www.instagram.com/tretanjamal/'},
+   {id:'wa',nm:'WhatsApp',h:'0823-3273-4002',url:'https://wa.me/6282332734002'},
+   {id:'yt',nm:'YouTube',h:'@tretanjamalkbb',url:'https://www.youtube.com/@tretanjamalkbb'},
+   {id:'ln',nm:'Lynk.id',h:'lynk.id/tretanjamal',url:'https://lynk.id/tretanjamal'}],
   api:'https://script.google.com/macros/s/AKfycbwvieFkwQEE0QR81bC9oEosrfdNqbx9xPWEQdMY2UBIczq-VIgMGR3-awfr32KDQ-k/exec'},
  F0: {mapel:'IPAS',kelas:'Kelas 4 SD',tp:'Murid dapat membedakan sampah organik dan anorganik.',jenis:'tangkap',tema:'Petugas kebersihan sekolah',gaya:0,level:0,fit:[0,1,2],custom:'',materi:'kulit pisang: organik\nbotol plastik: anorganik\ndaun kering: organik\nkaleng minuman: anorganik\nsisa nasi: organik\nkantong kresek: anorganik',mode:1,umpan:0},
  /* Tab CV, diringkas dari yukmain.id/cv. */

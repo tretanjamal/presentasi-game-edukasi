@@ -1077,3 +1077,22 @@ dialog.qrz .small{color:var(--ink2)}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable="true"],.selok,.selok *{-webkit-user-select:text;user-select:text}
 img{-webkit-user-drag:none}
+/* v8: kontak di Lobby, WhatsApp dan CV di Selesai */
+.kttl{margin-top:.75rem;font:700 .9rem Fredoka,sans-serif;color:var(--ink2)}
+.kontak{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin-top:.35rem}
+.kt{display:flex;align-items:center;gap:.55rem;min-width:0;padding:.4rem .6rem;border-radius:14px;background:var(--soft);color:var(--ink);text-decoration:none;box-shadow:inset 0 -3px 0 rgba(27,37,89,.08);transition:transform .12s,box-shadow .12s}
+.kt:hover,.kt:focus-visible{transform:translateY(-2px);box-shadow:inset 0 -3px 0 rgba(27,37,89,.08),0 6px 14px -8px rgba(20,40,120,.5)}
+.kt .ki{flex:none;display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:12px;color:#fff}
+.kt .ki svg{width:1.3rem;height:1.3rem}
+.kt .kx{display:grid;min-width:0;line-height:1.15}
+.kt .kx small{font-size:.72rem;font-weight:700;color:var(--ink2)}
+.kt .kx b{font:700 .9rem Fredoka,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kt-ig .ki{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.kt-wa .ki{background:#25d366}
+.kt-yt .ki{background:#ff0033}
+.kt-ln .ki{background:linear-gradient(135deg,#7a5cff,#2a6dff)}
+.elink.wa{background:linear-gradient(#34df77,#1ca854)}
+.metxt .endcv{margin-top:.35rem;font-weight:700;font-size:.9rem;display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .5rem}
+.metxt .endcv a.elink{font-size:.85rem;padding:.1rem .7rem}
+.hero .kbox{grid-column:1/-1;border-top:2px dashed var(--line);padding-top:.15rem}
+.hero .kbox .kttl{margin-top:.4rem}

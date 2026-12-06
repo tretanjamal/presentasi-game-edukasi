@@ -84,17 +84,22 @@ new ResizeObserver(()=>drawMap()).observe($('#map'));
 /* ---------- settings ---------- */
 function greet(){const h=new Date().getHours();const w=h>=4&&h<11?'pagi':h>=11&&h<15?'siang':h>=15&&h<18?'sore':'malam';const t=`Selamat ${w}, Bapak/Ibu guru!`;const g=$('#greet');if(g.textContent!==t)g.textContent=t}
 setInterval(greet,60000);
+const KIC={
+ ig:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.4" fill="currentColor"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.3 9.3 0 0 0-8 14l-1.3 4.8 4.9-1.3A9.3 9.3 0 1 0 12 2.6Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 7.4c.3-.3.8-.3 1 .1l1 2c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l2 1c.4.2.4.7.1 1l-.8.9c-.5.5-1.3.6-2 .3a10 10 0 0 1-5.6-5.6c-.3-.7-.2-1.5.3-2Z" fill="currentColor"/></svg>',
+ yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="m10 9 5.2 3-5.2 3Z" fill="#fff"/></svg>',
+ ln:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>'};
 function applySet(){greet();
  $('#evName').textContent=SET.ev;$('#gateEv').textContent=SET.ev;$('#cvName').textContent=SET.nm;$('#cvNick').textContent=SET.nick+' · '+(SET.roles.split('\n')[0]||'');$('#hudName').textContent=SET.nick;$('#plateName').textContent=SET.nm;$('#p1name').textContent=SET.nm;$('#p1nick').textContent=SET.nick;$('#endName').textContent=SET.nm+' ('+SET.nick+')';
  $('#p1roles').innerHTML=SET.roles.split('\n').filter(x=>x.trim()).map(r=>`<li>${esc(r)}</li>`).join('');
- $('#p1stats').innerHTML=SET.stats.split('\n').filter(x=>x.trim()).slice(0,4).map(l=>{const m=l.trim().match(/^(\S+)\s*(.*)$/);return `<div class="stat"><b>${esc(m[1])}</b><span>${esc(m[2])}</span></div>`}).join('');
+ $('#p1kontak').innerHTML=(DS.kontak||[]).map(k=>`<a class="kt kt-${k.id}" href="${esc(k.url)}" target="_blank" rel="noopener"><span class="ki">${KIC[k.id]||''}</span><span class="kx"><small>${esc(k.nm)}</small><b>${esc(k.h)}</b></span></a>`).join('');
  const site=SET.site.trim().replace(/^https?:\/\//,'');$$('.siteTxt').forEach(e=>e.textContent=site);const a=$('#endSite');a.textContent=site;a.href='https://'+site}
 const dlgSet=$('#dlgSet');
-function openSet(){$('#s-ev').value=SET.ev;$('#s-nm').value=SET.nm;$('#s-nick').value=SET.nick;$('#s-roles').value=SET.roles;$('#s-stats').value=SET.stats;$('#s-site').value=SET.site;$('#s-code').value=KODE||'';$('#s-code').placeholder=KODE?'':'Kosongkan bila kode tidak diganti';$('#setMode').textContent=API?'Tersimpan di Spreadsheet: berlaku untuk semua perangkat yang membuka presentasi.':'Tersimpan di browser ini saja.';$('#setMode').classList.toggle('on',!!API);dlgSet.showModal()}
+function openSet(){$('#s-ev').value=SET.ev;$('#s-nm').value=SET.nm;$('#s-nick').value=SET.nick;$('#s-roles').value=SET.roles;$('#s-site').value=SET.site;$('#s-code').value=KODE||'';$('#s-code').placeholder=KODE?'':'Kosongkan bila kode tidak diganti';$('#setMode').textContent=API?'Tersimpan di Spreadsheet: berlaku untuk semua perangkat yang membuka presentasi.':'Tersimpan di browser ini saja.';$('#setMode').classList.toggle('on',!!API);dlgSet.showModal()}
 $('#bSet').onclick=()=>{if(API?PW:sessionStorage.getItem('ge-set-ok')){openSet();return}$('#pwIn').value='';$('#pwErr').textContent='';$('#dlgPw').showModal();setTimeout(()=>$('#pwIn').focus(),50)};
 $('#sCancel').onclick=()=>dlgSet.close();
 $('#sSave').onclick=async()=>{const bt=$('#sSave');if(bt.disabled)return;
- const d={ev:$('#s-ev').value,nm:$('#s-nm').value,nick:$('#s-nick').value,roles:$('#s-roles').value,stats:$('#s-stats').value,site:$('#s-site').value.trim()||'yukmain.id'};
+ const d={ev:$('#s-ev').value,nm:$('#s-nm').value,nick:$('#s-nick').value,roles:$('#s-roles').value,stats:SET.stats||'',site:$('#s-site').value.trim()||'yukmain.id'};
  const code=$('#s-code').value.trim();
  if(API){bt.disabled=true;bt.textContent='Menyimpan…';const r=await apiPost({aksi:'simpan',sandi:PW,data:{...d,code}});bt.disabled=false;bt.textContent='Simpan';
   if(!r||!r.ok){FXL.toast('heart',(r&&r.pesan)||'Gagal menyimpan. Periksa internet lalu coba lagi.');if(r&&/sandi/i.test(r.pesan||''))PW='';return}
@@ -473,7 +478,8 @@ $('#bossLockForm').addEventListener('submit',async e=>{e.preventDefault();const 
 /* ---------- boot ---------- */
 function renderAll(){applySet();renderPoll();renderCV();renderYM();renderTN();renderMisi();renderMotiv();renderFB();renderRefl();renderQuiz();renderChests();drawLoop();pickGame(S.g);renderMyths();renderBloom();wasFlow=flowZone()==='flow';renderFlow();renderJuice();renderIng();renderRoad();renderScore();renderFix();fillForm();lastFilled=-1;renderBoss();T.dur=T.left=S.tdur;tRender();bossGate();sndIcon();renderHud();renderTabs();renderEnd()}
 function boot(d){if(d&&typeof d==='object'&&Object.keys(d).length){Object.assign(S,d);fixState()}
- const j=SL.findIndex(s=>s.id===location.hash.slice(1));if(j>=0)S.i=j;
+ /* setiap kali halaman dibuka atau dimuat ulang, presentasi mulai lagi dari tab Mulai (lencana dan skor tetap) */
+ const hot=d&&typeof d==='object'&&Object.keys(d).length;if(!hot){S.i=0;S.cvT=0;S.cvY=0;S.step=0}
  renderAll();show(S.i)}
 /* ---------- fit every slide to the screen (no scrolling on laptop/projector) ---------- */
 let fitting=false,fitRaf=0;
