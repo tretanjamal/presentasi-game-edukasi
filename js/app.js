@@ -12,11 +12,27 @@ const KEY='ge-ai-pres-v4',KS='ge-ai-pres-set-v2';
 let S=D0(),SET={...DS};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 try{Object.assign(SET,JSON.parse(localStorage.getItem(KS)||'{}'))}catch(e){}
-if(SET.nm==='Jamaluddin, S.Pd.I, M.Pd.')SET.nm='Jamaluddin';if(!SET.code)SET.code=DS.code;
+if(SET.nm==='Jamaluddin, S.Pd.I, M.Pd.')SET.nm='Jamaluddin';if(!SET.codeHash)SET.codeHash=DS.codeHash;
 function fixState(){S.form={...F0,...S.form};if(!GEN.some(g=>g.id===S.form.jenis))S.form.jenis=F0.jenis;if(!Array.isArray(S.form.fit))S.form.fit=[...F0.fit];S.tq={...TQ0(),...S.tq};if(!Array.isArray(S.tq.pick))S.tq=TQ0();if(S.fx<0)S.fx=0}
 fixState();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const saveSet=()=>{try{localStorage.setItem(KS,JSON.stringify(SET))}catch(e){}};
+
+/* ---------- pengaturan bersama lewat Spreadsheet (backend/Pengaturan.gs) ----------
+   DS.api kosong: pengaturan hanya di browser ini. DS.api terisi: dibaca semua perangkat,
+   diubah dengan kata sandi Atur acara. Kode Boss hanya beredar sebagai sidik SHA-256. */
+const API=String(DS.api||'').trim(),KO='ge-set-online-v1';
+let PW='',KODE='',lastPull=0;
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const sha=async v=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(v))));
+async function apiPost(p){if(!API)return null;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),signal:ac.signal});return await r.json()}catch(e){return null}finally{clearTimeout(tm)}}
+function setOnline(p,keep){if(!p||!p.ok)return;const o={};['ev','nm','nick','roles','stats','site'].forEach(k=>{if(typeof p[k]==='string'&&p[k].trim())o[k]=p[k]});
+ const prev=SET.codeHash;SET={...DS,...o,codeHash:p.codeHash||DS.codeHash};if(!keep)try{localStorage.setItem(KO,JSON.stringify({...o,codeHash:p.codeHash||'',ok:true}))}catch(e){}
+ try{applySet();if(prev!==SET.codeHash||SL[S.i].id==='boss')bossGate()}catch(e){}}
+async function pullSet(force){if(!API||navigator.onLine===false)return;if(!force&&Date.now()-lastPull<15000)return;lastPull=Date.now();
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(API,{cache:'no-store',signal:ac.signal});setOnline(await r.json())}catch(e){}finally{clearTimeout(tm)}}
+if(API){try{const c=JSON.parse(localStorage.getItem(KO)||'null');if(c)setOnline(c,true);else SET={...DS}}catch(e){SET={...DS}}}
+else if(SET.code){(async()=>{try{SET.codeHash=await sha(String(SET.code).trim().toLowerCase());delete SET.code;saveSet();bossGate()}catch(e){}})()}
 const sfx=n=>A.play(n);
 
 /* ---------- hud and rewards ---------- */
@@ -33,7 +49,7 @@ function show(n){S.i=n;S.max=Math.max(S.max,n);$$('.slide').forEach((s,j)=>s.cla
  if(location.hash.slice(1)!==id){try{history.replaceState(null,'','#'+id)}catch(e){}}
  renderHud();renderTabs();
  if(id==='selesai'){renderEnd();setTimeout(()=>FXL.confetti(160),300)}
- if(n===0)drawMap();if(id==='alur')requestAnimationFrame(placeBuki);if(id==='misi')renderMisi();if(id==='boss')bossGate();if(id==='cv')renderCV();if(id==='main'){if(S.tq.go&&!S.tq.rev&&!S.tq.done)S.tq.t0=Date.now();renderQuiz();armTimer()}else{clearTimeout(qT);stopCount()}refit();setTimeout(refit,700);save()}
+ if(n===0)drawMap();if(id==='alur')requestAnimationFrame(placeBuki);if(id==='misi')renderMisi();if(id==='boss'){bossGate();pullSet()}if(id==='cv')renderCV();if(id==='main'){if(S.tq.go&&!S.tq.rev&&!S.tq.done)S.tq.t0=Date.now();renderQuiz();armTimer()}else{clearTimeout(qT);stopCount()}refit();setTimeout(refit,700);save()}
 function go(n){n=Math.max(0,Math.min(SL.length-1,n));if(n===S.i||busy)return;if(RM){sfx('select');show(n);return}
  busy=true;sfx('whoosh');$('#wNum').textContent=SL[n].card;$('#wTitle').textContent=SL[n].lv;const w=$('#wipe');w.className='in';
  setTimeout(()=>show(n),420);setTimeout(()=>{w.className=''},980);setTimeout(()=>{busy=false},1320)}
@@ -74,10 +90,16 @@ function applySet(){greet();
  $('#p1stats').innerHTML=SET.stats.split('\n').filter(x=>x.trim()).slice(0,4).map(l=>{const m=l.trim().match(/^(\S+)\s*(.*)$/);return `<div class="stat"><b>${esc(m[1])}</b><span>${esc(m[2])}</span></div>`}).join('');
  const site=SET.site.trim().replace(/^https?:\/\//,'');$$('.siteTxt').forEach(e=>e.textContent=site);const a=$('#endSite');a.textContent=site;a.href='https://'+site}
 const dlgSet=$('#dlgSet');
-function openSet(){$('#s-ev').value=SET.ev;$('#s-nm').value=SET.nm;$('#s-nick').value=SET.nick;$('#s-roles').value=SET.roles;$('#s-stats').value=SET.stats;$('#s-site').value=SET.site;$('#s-code').value=SET.code||'';dlgSet.showModal()}
-$('#bSet').onclick=()=>{if(sessionStorage.getItem('ge-set-ok')){openSet();return}$('#pwIn').value='';$('#pwErr').textContent='';$('#dlgPw').showModal();setTimeout(()=>$('#pwIn').focus(),50)};
+function openSet(){$('#s-ev').value=SET.ev;$('#s-nm').value=SET.nm;$('#s-nick').value=SET.nick;$('#s-roles').value=SET.roles;$('#s-stats').value=SET.stats;$('#s-site').value=SET.site;$('#s-code').value=KODE||'';$('#s-code').placeholder=KODE?'':'Kosongkan bila kode tidak diganti';$('#setMode').textContent=API?'Tersimpan di Spreadsheet: berlaku untuk semua perangkat yang membuka presentasi.':'Tersimpan di browser ini saja.';$('#setMode').classList.toggle('on',!!API);dlgSet.showModal()}
+$('#bSet').onclick=()=>{if(API?PW:sessionStorage.getItem('ge-set-ok')){openSet();return}$('#pwIn').value='';$('#pwErr').textContent='';$('#dlgPw').showModal();setTimeout(()=>$('#pwIn').focus(),50)};
 $('#sCancel').onclick=()=>dlgSet.close();
-$('#sSave').onclick=()=>{SET={ev:$('#s-ev').value,nm:$('#s-nm').value,nick:$('#s-nick').value,roles:$('#s-roles').value,stats:$('#s-stats').value,site:$('#s-site').value||'yukmain.id',code:$('#s-code').value.trim()||DS.code};bossGate();saveSet();applySet();dlgSet.close();FXL.toast('coin','Pengaturan disimpan')};
+$('#sSave').onclick=async()=>{const bt=$('#sSave');if(bt.disabled)return;
+ const d={ev:$('#s-ev').value,nm:$('#s-nm').value,nick:$('#s-nick').value,roles:$('#s-roles').value,stats:$('#s-stats').value,site:$('#s-site').value.trim()||'yukmain.id'};
+ const code=$('#s-code').value.trim();
+ if(API){bt.disabled=true;bt.textContent='Menyimpan…';const r=await apiPost({aksi:'simpan',sandi:PW,data:{...d,code}});bt.disabled=false;bt.textContent='Simpan';
+  if(!r||!r.ok){FXL.toast('heart',(r&&r.pesan)||'Gagal menyimpan. Periksa internet lalu coba lagi.');if(r&&/sandi/i.test(r.pesan||''))PW='';return}
+  KODE=r.code||code;setOnline(r);dlgSet.close();FXL.toast('coin','Disimpan. Berlaku untuk semua perangkat');return}
+ SET={...d,codeHash:code?await sha(norm(code)):SET.codeHash};if(code)KODE=code;bossGate();saveSet();applySet();dlgSet.close();FXL.toast('coin','Pengaturan disimpan di browser ini')};
 function twoStep(btn,label,fn){let armed=false;btn.addEventListener('click',()=>{if(!armed){armed=true;const t=btn.textContent;btn.textContent=label;setTimeout(()=>{armed=false;btn.textContent=t},3000);return}armed=false;fn()})}
 function resetAll(){const keep={mute:S.mute};S=Object.assign(D0(),keep);save();renderAll();show(0);FXL.toast('heart','Progres diulang dari awal')}
 twoStep($('#sReset'),'Yakin? Klik lagi',()=>{resetAll();dlgSet.close()});
@@ -228,7 +250,9 @@ function renderIng(){$('#ings').innerHTML=ING.map((x,i)=>`<button class="ing" st
  $('#meterTxt').textContent=on===N?'Lengkap: AI tahu persis yang Anda mau.':on>=5?`${on} dari ${N}: hampir lengkap.`:`${on} dari ${N}: AI akan banyak menebak.`;
  const ms=ING.filter((x,i)=>!S.ing[i]);$('#miss').innerHTML=ms.length?ms.map(x=>`<li><b>Tanpa ${x.n.toLowerCase()}:</b> ${x.m}</li>`).join(''):'<li><b>Tidak ada bahan yang hilang.</b> Untuk prompt yang jauh lebih detail, pakai formulir di babak Boss.</li>'}
 $('#ings').addEventListener('click',e=>{const b=e.target.closest('[data-ing]');if(!b)return;const i=+b.dataset.ing;S.ing[i]=S.ing[i]?0:1;sfx(S.ing[i]?'coin':'select');renderIng();if(S.ing.every(x=>x))unlock('prompt');save()});
-async function copyText(t,el){try{await navigator.clipboard.writeText(t);FXL.toast('coin','Prompt disalin');return true}catch(e){if(el){if(el.select){el.focus();el.select()}else{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}}FXL.toast('heart','Teks sudah dipilih. Tekan Ctrl+C untuk menyalin');return false}}
+async function copyText(t,el){COPY_OK=Date.now()+3000;try{await navigator.clipboard.writeText(t);FXL.toast('coin','Prompt disalin');return true}catch(e){
+ const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}ta.remove();if(ok){FXL.toast('coin','Prompt disalin');return true}
+ COPY_OK=Date.now()+60000;if(el){el.classList.add('selok');if(el.select){el.focus();el.select()}else{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}}FXL.toast('heart','Teks sudah dipilih. Tekan Ctrl+C untuk menyalin');return false}}
 $('#copyRecipe').onclick=()=>copyText(recipeText(),$('#recipe'));
 
 /* ---------- level 5: road ---------- */
@@ -379,9 +403,11 @@ addEventListener('hashchange',()=>{const j=SL.findIndex(s=>s.id===location.hash.
 const cvLast=()=>CV.jalan.length-1;
 function cvNextLabel(){if(S.cvT===0&&S.cvY<cvLast())return String(CV.jalan[S.cvY+1][0]);if(S.cvT<CVT.length-1)return CVT[S.cvT+1];return SL[S.i+1]?SL[S.i+1].tab:''}
 function stepNext(){if(SL[S.i].id==='cv'&&!busy){if(S.cvT===0&&S.cvY<cvLast()){S.cvY++;sfx('jump');renderCV();save();return}if(S.cvT<CVT.length-1){S.cvT++;sfx('select');renderCV();save();return}}
- const n=S.i+1;if(SL[n]&&SL[n].id==='cv'){S.cvT=0;S.cvY=0;renderCV()}go(n)}
+ if(SL[S.i].id==='alur'&&!busy&&S.step<ROAD.length-1){setStep(S.step+1);return}
+ const n=S.i+1;if(SL[n]&&SL[n].id==='cv'){S.cvT=0;S.cvY=0;renderCV()}if(SL[n]&&SL[n].id==='alur'){S.step=0;renderRoad()}go(n)}
 function stepPrev(){if(SL[S.i].id==='cv'&&!busy){if(S.cvT>0){S.cvT--;if(S.cvT===0)S.cvY=cvLast();sfx('select');renderCV();save();return}if(S.cvY>0){S.cvY--;sfx('jump');renderCV();save();return}}
- const n=S.i-1;if(SL[n]&&SL[n].id==='cv'){S.cvT=CVT.length-1;renderCV()}go(n)}
+ if(SL[S.i].id==='alur'&&!busy&&S.step>0){setStep(S.step-1);return}
+ const n=S.i-1;if(SL[n]&&SL[n].id==='cv'){S.cvT=CVT.length-1;renderCV()}if(SL[n]&&SL[n].id==='alur'){S.step=ROAD.length-1;S.stepMax=Math.max(S.stepMax,S.step);renderRoad()}go(n)}
 
 /* ---------- Taneyan ---------- */
 function renderTN(){$('#tnStats').innerHTML=TN.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
@@ -432,15 +458,17 @@ $('#rfDet').addEventListener('click',e=>{if(e.target.closest('[data-rfn]'))setRf
 
 /* ---------- settings password ---------- */
 const PWH='fb661b2987b2b7d7817d90b61cfb3d4b5e236d150385eaafb162df943f98d571';
-async function pwOk(v){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===PWH}catch(e){return false}}
-$('#pwForm').addEventListener('submit',async e=>{e.preventDefault();if(await pwOk($('#pwIn').value)){try{sessionStorage.setItem('ge-set-ok','1')}catch(x){}$('#dlgPw').close();sfx('coin');openSet()}else{sfx('no');$('#pwErr').textContent='Kata sandi salah.';const f=$('#pwIn');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');f.select()}});
+async function pwOk(v){try{return await sha(v)===PWH}catch(e){return false}}
+$('#pwForm').addEventListener('submit',async e=>{e.preventDefault();const v=$('#pwIn').value;if(await pwOk(v)){try{sessionStorage.setItem('ge-set-ok','1')}catch(x){}PW=v;if(API){$('#pwOk').disabled=true;const r=await apiPost({aksi:'masuk',sandi:v});$('#pwOk').disabled=false;if(r&&r.ok)KODE=r.code||'';else FXL.toast('heart','Spreadsheet belum tersambung. Isian tetap bisa diubah, simpan saat ada internet.')}$('#dlgPw').close();sfx('coin');openSet()}else{sfx('no');$('#pwErr').textContent='Kata sandi salah.';const f=$('#pwIn');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');f.select()}});
 $('#pwCancel').onclick=()=>$('#dlgPw').close();
 
 /* ---------- boss access code ---------- */
 const norm=v=>String(v||'').trim().toLowerCase();
-const bossOpen=()=>{try{return norm(localStorage.getItem('ge-boss-ok'))===norm(SET.code||DS.code)}catch(e){return false}};
+const bossOpen=()=>{try{return localStorage.getItem('ge-boss-ok')===(SET.codeHash||DS.codeHash)}catch(e){return false}};
 function bossGate(){const lock=$('#bossLock'),open=bossOpen();lock.hidden=open;$('#s-boss').classList.toggle('locked',!open);if(!open&&SL[S.i].id==='boss'){T.run=false;clearInterval(T.h);tRender();$('#bossCodeErr').textContent='';setTimeout(()=>$('#bossCodeIn').focus(),500)}}
-$('#bossLockForm').addEventListener('submit',e=>{e.preventDefault();const f=$('#bossCodeIn');if(norm(f.value)===norm(SET.code||DS.code)){try{localStorage.setItem('ge-boss-ok',norm(f.value))}catch(x){}f.value='';sfx('win');FXL.confetti(90);bossGate()}else{sfx('no');$('#bossCodeErr').textContent='Kode belum tepat. Tanyakan ke narasumber.';f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');f.select()}});
+$('#bossLockForm').addEventListener('submit',async e=>{e.preventDefault();const f=$('#bossCodeIn'),v=norm(f.value);if(!v)return;
+ let h=await sha(v);if(h!==SET.codeHash&&API){await pullSet(true)}
+ if(h===SET.codeHash){try{localStorage.setItem('ge-boss-ok',h)}catch(x){}f.value='';sfx('win');FXL.confetti(90);bossGate()}else{sfx('no');$('#bossCodeErr').textContent='Kode belum tepat. Tanyakan ke narasumber.';f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');f.select()}});
 
 /* ---------- boot ---------- */
 function renderAll(){applySet();renderPoll();renderCV();renderYM();renderTN();renderMisi();renderMotiv();renderFB();renderRefl();renderQuiz();renderChests();drawLoop();pickGame(S.g);renderMyths();renderBloom();wasFlow=flowZone()==='flow';renderFlow();renderJuice();renderIng();renderRoad();renderScore();renderFix();fillForm();lastFilled=-1;renderBoss();T.dur=T.left=S.tdur;tRender();bossGate();sndIcon();renderHud();renderTabs();renderEnd()}
@@ -469,6 +497,8 @@ document.addEventListener('fullscreenchange',()=>setTimeout(refit,200));
 
 window.claude?.hot?.snapshot?.(()=>S);
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
+if(API){pullSet(true);setInterval(()=>pullSet(true),120000);addEventListener('online',()=>pullSet(true))}
+
 /* ---------- angka langsung dari yukmain.id dan Taneyan ----------
    Saat ada internet, angka di tab YukMain.id dan Taneyan diambil dari backend kedua situs
    (Google Apps Script, hanya dibaca). Tanpa internet, dipakai angka terakhir yang tersimpan,
@@ -500,6 +530,19 @@ async function pullLive(){if(navigator.onLine===false)return;
  applyLive(L)}
 try{applyLive(JSON.parse(localStorage.getItem(KL)||'null'))}catch(e){}
 pullLive();setInterval(pullLive,10*60000);addEventListener('online',pullLive);
+
+/* ---------- perlindungan ringan: tanpa klik kanan, salin, atau pintasan lihat sumber ----------
+   Menyalin tetap bisa lewat tombol Salin (prompt) dan di kolom isian. */
+let COPY_OK=0;
+const editable=t=>t&&t.closest&&t.closest('input,textarea,[contenteditable="true"]');
+document.addEventListener('contextmenu',e=>{if(!editable(e.target))e.preventDefault()});
+['copy','cut'].forEach(n=>document.addEventListener(n,e=>{if(editable(e.target)||Date.now()<COPY_OK)return;e.preventDefault()},true));
+document.addEventListener('dragstart',e=>{const t=e.target;if(t&&(t.tagName==='IMG'||t.tagName==='A'||t.nodeType===3))e.preventDefault()},true);
+document.addEventListener('selectstart',e=>{if(!editable(e.target)&&!(e.target.closest&&e.target.closest('.selok'))&&Date.now()>=COPY_OK)e.preventDefault()},true);
+document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
+ const dev=k==='f12'||(c&&e.shiftKey&&['i','j','c','k','m'].includes(k))||(e.metaKey&&e.altKey&&['i','j','c','u'].includes(k))||(c&&!e.shiftKey&&['u','s','p'].includes(k));
+ const cp=c&&!e.shiftKey&&['c','x','a'].includes(k)&&!editable(e.target)&&Date.now()>=COPY_OK;
+ if(dev||cp){e.preventDefault();e.stopPropagation()}},true);
 /* kode QR: klik untuk memperbesar */
 (()=>{const d=$('#dlgQr');if(!d)return;
  const qs='img[src*="assets/img/qr-"]';

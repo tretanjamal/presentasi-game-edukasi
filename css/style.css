@@ -1071,3 +1071,9 @@ dialog.qrz .small{color:var(--ink2)}
 /* foto Mulai: bagian celana dipotong, ujung jas tertutup papan nama */
 .s0 .host img{clip-path:inset(0 0 9% 0);transform:translateY(calc(9% - 2.1rem))}
 .s0 .plate{bottom:.45rem}
+/* v7: pengaturan bersama, perlindungan salin */
+.setmode{margin:.2rem 0 .8rem;font-size:.85rem;font-weight:700;color:var(--ink2);background:#f1f4ff;border-radius:12px;padding:.45rem .7rem}
+.setmode.on{color:#0d6b36;background:#e3f8ea}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable="true"],.selok,.selok *{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none}
