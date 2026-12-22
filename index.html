@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261222c">
+<link rel="stylesheet" href="css/style.css?v=20261222e">
 </head>
 <body>
 <div id="app">
@@ -263,7 +263,7 @@
 
     <section class="slide" id="s-prompt" aria-label="Level 10">
       <div class="wrap">
-        <div class="head"><div><h2>Resep prompt: tujuh bahan</h2><p class="lead">Nyalakan dan matikan bahan untuk melihat apa yang terjadi bila satu bahan hilang.</p></div></div>
+        <div class="head"><div><h2>Resep prompt: tujuh bahan</h2><p class="lead">Klik bahannya atau tekan panah untuk menyusun prompt satu per satu. Lihat apa yang terjadi bila satu bahan hilang.</p></div></div>
         <div class="ings" id="ings"></div>
         <div class="s5b">
           <div class="panel"><span class="tag">Prompt yang terbentuk</span><div class="recipe" id="recipe"></div><div class="row"><button class="btn gold" id="copyRecipe">Salin prompt ini</button><span class="small">Contoh untuk IPAS kelas 4.</span></div></div>
@@ -363,8 +363,8 @@
         <div class="head"><div><h2>Dari prompt menjadi game</h2><p class="lead">Pilih salah satu asisten AI. Paling nyaman dikerjakan di laptop.</p></div><div class="pakaimulai"><span>Belum menyalin prompt?</span><button class="btn gold" id="pakaiCopy">Salin prompt saya</button></div></div>
         <div class="aicards" id="aiCards"></div>
         <div class="aibawah">
-          <div class="panel aisimpan"><h3>Simpan kode menjadi file game</h3><ol><li><b>Buka Notepad</b><span>lalu tempel semua kodenya</span></li><li><b>Simpan sebagai</b><span>game.html, jenis Semua file</span></li><li><b>Klik dua kali</b><span>game terbuka di browser</span></li></ol></div>
-          <div class="panel aibantu"><h3>Kalau ada kendala</h3><ul><li><b>Kode terpotong</b><span>Ketik: lanjutkan</span></li><li><b>Ada yang salah</b><span>Sebut satu masalah per pesan</span></li><li><b>Kurang menarik</b><span>Kirim prompt poles dari babak Boss</span></li></ul></div>
+          <div class="panel aisimpan"><div class="aij"><h3>Unduh file gamenya</h3><button class="btn gold" id="mintaCopy">Salin pesan</button></div><ol><li><b>Kirim pesan ini</b><span id="mintaTeks"></span></li><li><b>Klik Unduh</b><span>di file game.html pada jawaban AI</span></li><li><b>Klik dua kali</b><span>filenya ada di folder Unduhan atau Downloads</span></li></ol></div>
+          <div class="panel aibantu"><div class="aij"><h3>Kalau ada kendala</h3></div><ul><li><b>File tidak muncul</b><span>Ketik: buatkan file game.html, jangan hanya menulis kodenya</span></li><li><b>Kode terpotong</b><span>Ketik: lanjutkan tepat dari baris terakhir</span></li><li><b>Hasil belum pas</b><span>Sebut satu masalah per pesan, atau kirim prompt poles dari babak Boss</span></li></ul></div>
         </div>
       </div>
     </section>
@@ -464,10 +464,10 @@
   <div class="row" style="justify-content:flex-end"><button class="btn" id="mClose">Tutup</button></div>
 </dialog>
 
-<script src="js/data.js?v=20261222c"></script>
-<script src="js/prompt.js?v=20261222c"></script>
-<script src="js/engine.js?v=20261222c"></script>
-<script src="js/demos.js?v=20261222c"></script>
-<script src="js/app.js?v=20261222c"></script>
+<script src="js/data.js?v=20261222e"></script>
+<script src="js/prompt.js?v=20261222e"></script>
+<script src="js/engine.js?v=20261222e"></script>
+<script src="js/demos.js?v=20261222e"></script>
+<script src="js/app.js?v=20261222e"></script>
 </body>
 </html>

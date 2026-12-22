@@ -1,7 +1,7 @@
 /* Logika presentasi: status, navigasi, dan setiap level. */
 (function(){
 const {$,$$,esc,ic,RM}=GE.u;
-const {SL,BD,POLL,Q,TEAMS,CH,LP,G,MODES,ING,ROAD,AIS,CR,FX,TEMA,UMPAN,TIPS,DS,F0,GEN,GAYA,LEVELS,FIT,CV,YM,MITOS,BLOOM,JUICE,TN,MISI,NEED,MOTIV,FB,REFL,KASUS,PAKAI,KIRIM}=GE.data;
+const {SL,BD,POLL,Q,TEAMS,CH,LP,G,MODES,ING,ROAD,AIS,CR,FX,TEMA,UMPAN,TIPS,DS,F0,GEN,GAYA,LEVELS,FIT,CV,YM,MITOS,BLOOM,JUICE,TN,MISI,NEED,MOTIV,FB,REFL,KASUS,PAKAI,MINTA,KIRIM}=GE.data;
 const A=GE.audio,FXL=GE.fx;
 
 /* ---------- state ---------- */
@@ -261,10 +261,11 @@ function renderIng(){$('#ings').innerHTML=ING.map((x,i)=>`<button class="ing" st
  const on=S.ing.filter(x=>x).length,N=ING.length;$('#recipe').innerHTML=on?ING.map((x,i)=>S.ing[i]?`<span style="--c:${x.c}">${x.t}</span>`:'').join(''):'<p class="empty">Belum ada bahan. Nyalakan minimal satu bahan di atas.</p>';
  $('#meter').innerHTML=ING.map((x,i)=>`<i class="${i<on?'f':''}"></i>`).join('');
  $('#meterTxt').textContent=on===N?'Lengkap: AI tahu persis yang Anda mau.':on>=5?`${on} dari ${N}: hampir lengkap.`:`${on} dari ${N}: AI akan banyak menebak.`;
- const ms=ING.filter((x,i)=>!S.ing[i]);$('#miss').innerHTML=ms.length?ms.map(x=>`<li><b>Tanpa ${x.n.toLowerCase()}:</b> ${x.m}</li>`).join(''):'<li><b>Tidak ada bahan yang hilang.</b> Untuk prompt yang jauh lebih detail, pakai formulir di babak Boss.</li>'}
-$('#ings').addEventListener('click',e=>{const b=e.target.closest('[data-ing]');if(!b)return;const i=+b.dataset.ing;S.ing[i]=S.ing[i]?0:1;sfx(S.ing[i]?'coin':'select');renderIng();if(S.ing.every(x=>x))unlock('prompt');save()});
-async function copyText(t,el){COPY_OK=Date.now()+3000;try{await navigator.clipboard.writeText(t);FXL.toast('coin','Prompt disalin');return true}catch(e){
- const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}ta.remove();if(ok){FXL.toast('coin','Prompt disalin');return true}
+ const ms=ING.filter((x,i)=>!S.ing[i]);$('#miss').innerHTML=ms.length?ms.slice(0,3).map(x=>`<li><b>Tanpa ${x.n.toLowerCase()}:</b> ${x.m}</li>`).join('')+(ms.length>3?`<li class="lain">Dan ${ms.length-3} bahan lain belum ada: ${ms.slice(3).map(x=>x.n.toLowerCase()).join(', ')}.</li>`:''):'<li><b>Tidak ada bahan yang hilang.</b> Untuk prompt yang jauh lebih detail, pakai formulir di babak Boss.</li>'}
+$('#ings').addEventListener('click',e=>{const b=e.target.closest('[data-ing]');if(!b)return;const i=+b.dataset.ing;setIng(i,!S.ing[i])});
+function setIng(i,on){S.ing[i]=on?1:0;sfx(on?'coin':'select');renderIng();if(S.ing.every(x=>x))unlock('prompt');save();refit()}
+async function copyText(t,el,nama='Prompt'){COPY_OK=Date.now()+3000;try{await navigator.clipboard.writeText(t);FXL.toast('coin',nama+' disalin');return true}catch(e){
+ const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}ta.remove();if(ok){FXL.toast('coin',nama+' disalin');return true}
  COPY_OK=Date.now()+60000;if(el){el.classList.add('selok');if(el.select){el.focus();el.select()}else{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}}FXL.toast('heart','Teks sudah dipilih. Tekan Ctrl+C untuk menyalin');return false}}
 $('#copyRecipe').onclick=()=>copyText(recipeText(),$('#recipe'));
 
@@ -387,6 +388,9 @@ const LANGKAH={
  refleksi:{maju(){if(S.rf>=REFL.length-1)return false;setRf(S.rf+1);return true},
   mundur(){if(S.rf<=0)return false;setRf(S.rf-1);return true},
   awal(){S.rf=0;renderRefl()},akhir(){S.rf=REFL.length-1;renderRefl()}},
+ prompt:{maju(){const c=S.ing.findIndex(x=>!x);if(c<0)return false;setIng(c,true);return true},
+  mundur(){const c=S.ing.lastIndexOf(1);if(c<0)return false;setIng(c,false);return true},
+  awal(){S.ing=ING.map(()=>0);renderIng()},akhir(){S.ing=ING.map(()=>1);renderIng()}},
  alur:{maju(){if(S.step>=ROAD.length-1)return false;setStep(S.step+1);return true},
   mundur(){if(S.step<=0)return false;setStep(S.step-1);return true},
   awal(){S.step=0;renderRoad()},akhir(){S.step=ROAD.length-1;S.stepMax=Math.max(S.stepMax,S.step);renderRoad()}}
@@ -398,6 +402,7 @@ const stepNext=()=>langkah(1),stepPrev=()=>langkah(-1);
 /* ---------- Pakai prompt di Gemini, ChatGPT, Claude ---------- */
 $('#aiCards').innerHTML=PAKAI.map(p=>`<div class="panel aic ${p.k}"><div class="aih"><div><h3>${p.n}</h3><small>${esc(p.a)}</small></div><a class="btn" href="https://${p.u}" target="_blank" rel="noopener">Buka</a></div><ol>${p.l.map((x,i)=>`<li><span class="kn">${i+1}</span><span>${x}</span></li>`).join('')}</ol><p class="ainote">${esc(p.c)}</p></div>`).join('');
 function renderPakai(){const b=bossOpen();$('#pakaiCopy').textContent=b?'Salin prompt saya':'Buka babak Boss'}
+$('#mintaTeks').textContent=MINTA;$('#mintaCopy').onclick=()=>copyText(MINTA,$('#mintaTeks'),'Pesan');
 $('#pakaiCopy').onclick=()=>{if(bossOpen())copyText(curPrompt());else go(SL.findIndex(s=>s.id==='boss'))};
 
 /* ---------- Kirim karya: langkah dan video tutor ---------- */

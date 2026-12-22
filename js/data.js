@@ -145,15 +145,16 @@ GE.data = {
  /* Tab Pakai prompt. Nama tombol dicek di halaman bantuan resmi ketiganya, 22 Desember 2026. */
  PAKAI: [
   {n:'Gemini',u:'gemini.google.com',k:'gem',a:'Akun Google atau belajar.id',
-   l:['Klik tanda <b>+</b> di kotak pesan, lalu pilih <b>Canvas</b>.','Tempel prompt dengan <b>Ctrl + V</b>, lalu kirim.','Game muncul di panel kanan. Mainkan sampai selesai.','Klik <b>Kode</b> di kanan atas panel, lalu salin semua kodenya.'],
+   l:['Klik tanda <b>+</b> di kotak pesan, lalu pilih <b>Canvas</b>.','Tempel prompt dengan <b>Ctrl + V</b>, lalu kirim.','Game muncul di panel kanan. Mainkan sampai selesai.','Kirim pesan <b>minta file</b> di bawah, lalu klik <b>Unduh</b>.'],
    c:'Tautan dari tombol Bagikan dibuka lewat browser, bukan aplikasi Gemini.'},
   {n:'ChatGPT',u:'chatgpt.com',k:'gpt',a:'Akun ChatGPT atau Google',
-   l:['Mulai obrolan baru, tempel prompt, lalu kirim.','Tunggu sampai kotak kode HTML selesai ditulis.','Klik <b>Preview</b> di kotak kode, lalu mainkan sampai selesai.','Klik <b>Copy</b> di kotak kode untuk menyalin semua kodenya.'],
+   l:['Mulai obrolan baru, tempel prompt, lalu kirim.','Tunggu sampai kotak kode HTML selesai ditulis.','Klik <b>Preview</b> di kotak kode, lalu mainkan sampai selesai.','Kirim pesan <b>minta file</b> di bawah, lalu klik <b>Unduh</b>.'],
    c:'Tidak perlu mencari Canvas. Pratinjaunya sekarang ada di kotak kode.'},
   {n:'Claude',u:'claude.ai',k:'cla',a:'Akun Claude atau Google',
-   l:['Sekali saja: di <b>Settings, Capabilities</b>, nyalakan pembuatan file.','Tempel prompt di obrolan baru, lalu kirim.','Game terbuka sebagai <b>Artifact</b>. Mainkan sampai selesai.','Ketik: <b>berikan file HTML-nya</b>, lalu unduh.'],
+   l:['Mulai obrolan baru di claude.ai.','Tempel prompt dengan <b>Ctrl + V</b>, lalu kirim.','Game terbuka sebagai <b>Artifact</b>. Mainkan sampai selesai.','Kirim pesan <b>minta file</b> di bawah, lalu klik <b>Unduh</b>.'],
    c:'Akun gratis belum bisa membagikan tautan game. Bagikan filenya.'}
  ],
+ MINTA:'Berikan game ini sebagai file bernama game.html yang bisa langsung saya unduh.',
  /* Tab Kirim karya. t = detik mulai bagian itu di video tutor; tanpa t = tidak ada di video. */
  KIRIM: [
   {n:'Siapkan filenya',d:'Game dalam satu file .html, paling besar 15 MB, dan tangkapan layar game yang mendatar untuk sampul.'},
