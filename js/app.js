@@ -7,7 +7,7 @@ const A=GE.audio,FXL=GE.fx;
 /* ---------- state ---------- */
 const shufIdx=()=>{const a=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const TQ0=()=>({go:false,dr:0,i:0,pick:[-1,-1],at:[0,0],sc:[0,0],fast:-1,rev:false,done:false,t0:0,ord:[shufIdx(),shufIdx()]});
-const D0=()=>({i:0,max:0,coins:0,badges:{},poll:[0,0,0,0],tq:TQ0(),chest:[0,0,0,0],loop:0,g:2,gseen:[],mitos:[null,null,null,null,null,null],bl:0,blSeen:[0],flow:{t:82,k:24},juice:false,cvT:0,cvY:0,mv:[],fbl:0,fbSeen:[0],rf:0,rfSeen:[0],music:true,ing:[1,1,0,1,0,1,0],step:0,stepMax:0,score:[4,3,5,2,4],fx:0,form:{...F0},manual:null,bossKO:false,mute:false,tdur:600});
+const D0=()=>({i:0,max:0,coins:0,badges:{},poll:[0,0,0,0],tq:TQ0(),chest:[0,0,0,0],chestSeen:[],loop:0,g:0,gseen:[],mitos:[null,null,null,null,null,null],bl:0,blSeen:[0],flow:{t:82,k:24},juice:false,cvT:0,cvY:0,mv:[],fbl:0,fbSeen:[0],rf:0,rfSeen:[0],music:true,ing:[1,1,0,1,0,1,0],step:0,stepMax:0,score:[4,3,5,2,4],fx:0,form:{...F0},manual:null,bossKO:false,mute:false,tdur:600});
 const KEY='ge-ai-pres-v4',KS='ge-ai-pres-set-v2';
 let S=D0(),SET={...DS};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -15,7 +15,7 @@ try{Object.assign(SET,JSON.parse(localStorage.getItem(KS)||'{}'))}catch(e){}
 if(SET.nm==='Jamaluddin, S.Pd.I, M.Pd.')SET.nm='Jamaluddin';if(!SET.codeHash)SET.codeHash=DS.codeHash;
 /* contoh materi bawaan versi lama: dikosongkan bila belum diubah pengunjung */
 const MATERI_LAMA='kulit pisang: organik\nbotol plastik: anorganik\ndaun kering: organik\nkaleng minuman: anorganik\nsisa nasi: organik\nkantong kresek: anorganik\nranting pohon: organik\nbotol kaca: anorganik\nkulit telur: organik\ngelas plastik: anorganik\ntulang ikan: organik\nban bekas: anorganik';
-function fixState(){S.form={...F0,...S.form};if(S.form.materi&&MATERI_LAMA.startsWith(S.form.materi.trim()))S.form.materi='';if(!GEN.some(g=>g.id===S.form.jenis))S.form.jenis=F0.jenis;if(!Array.isArray(S.form.fit))S.form.fit=[...F0.fit];S.tq={...TQ0(),...S.tq};if(!Array.isArray(S.tq.pick))S.tq=TQ0();if(S.fx<0)S.fx=0}
+function fixState(){S.form={...F0,...S.form};if(S.form.materi&&MATERI_LAMA.startsWith(S.form.materi.trim()))S.form.materi='';if(!GEN.some(g=>g.id===S.form.jenis))S.form.jenis=F0.jenis;if(!Array.isArray(S.form.fit))S.form.fit=[...F0.fit];S.tq={...TQ0(),...S.tq};if(!Array.isArray(S.tq.pick))S.tq=TQ0();if(S.fx<0)S.fx=0;if(!Array.isArray(S.chestSeen))S.chestSeen=[];if(S.chest.filter(Boolean).length>1)S.chest=[0,0,0,0]}
 fixState();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const saveSet=()=>{try{localStorage.setItem(KS,JSON.stringify(SET))}catch(e){}};
@@ -159,7 +159,10 @@ function duelKey(e){const k=e.key.toLowerCase(),t=S.tq;if(t.done)return false;if
 
 /* ---------- level 2: chests and loop ---------- */
 function renderChests(){$('#chests').innerHTML=CH.map((c,i)=>`<button class="flip fc-${c.c}" data-c="${i}" aria-expanded="${!!S.chest[i]}" aria-label="Ciri ${i+1}: ${c.n}"><span class="fi"><span class="fr">${ic(c.ic)}<span><h3>${c.n}</h3><span>Ketuk untuk membalik</span></span><b class="num">${i+1}</b></span><span class="bk"><h3>${ic(c.ic)}${c.n}</h3><p>${c.t}</p><span class="ex">Di game: ${c.e}</span></span></span></button>`).join('')}
-$('#chests').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;S.chest[i]=S.chest[i]?0:1;if(S.chest[i]){sfx('coin');addCoins(2)}else sfx('select');b.setAttribute('aria-expanded',String(!!S.chest[i]));if(S.chest.every(x=>x))unlock('chest');save()});
+$('#chests').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;setChest(S.chest[i]?-1:i)});
+/* hanya satu kartu yang terbuka; i = -1 menutup semuanya */
+function setChest(i){S.chest=CH.map((c,k)=>k===i?1:0);if(i<0)sfx('select');else{sfx('coin');if(!S.chestSeen.includes(i)){S.chestSeen.push(i);addCoins(2)}}
+ $$('#chests [data-c]').forEach((b,k)=>b.setAttribute('aria-expanded',String(k===i)));if(S.chestSeen.length>=CH.length)unlock('chest');save()}
 function drawLoop(){const pos=[[210,70],[350,210],[210,350],[70,210]];
  let o=`<defs><linearGradient id="lw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8efff"/></linearGradient><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#ffa91a"/></linearGradient></defs>`;
  o+=`<circle cx="210" cy="210" r="140" fill="none" stroke="#c9d4f3" stroke-width="8" stroke-dasharray="16 12" stroke-linecap="round"/>`;
@@ -214,17 +217,20 @@ function renderYM(){const lg=$('#ymLogo');lg.innerHTML='<img alt="" src="assets/
  $('#ymFit').innerHTML=YM.fit.map(f=>`<div>${ic(f[0])}<p><b>${esc(f[1])}</b><span>${esc(f[2])}</span></p></div>`).join('')}
 
 /* ---------- level 4: myth or fact ---------- */
-function renderMyths(){const right=S.mitos.filter((g,i)=>g!=null&&(g==='f')===MITOS[i].f).length,done=S.mitos.filter(g=>g!=null).length;
- $('#mscore').textContent=done?`Tebakan tepat: ${right} dari ${done}`:'Belum ada tebakan';
- $('#myths').innerHTML=MITOS.map((m,i)=>{const g=S.mitos[i];if(g==null)return `<div class="myth"><span class="n">${i+1}</span><p class="t">${esc(m.t)}</p><div class="mb"><button class="btn green" data-my="${i}" data-g="f">Fakta</button><button class="btn red" data-my="${i}" data-g="m">Mitos</button></div></div>`;
-  const ok=(g==='f')===m.f;return `<div class="myth ${m.f?'fakta':'mitos'}"><span class="n">${i+1}</span><p class="t">${esc(m.t)}</p><div class="verd"><span class="stamp">${m.f?'FAKTA':'MITOS'}</span><p>${ok?'Tebakan tepat! ':'Belum tepat. '}${esc(m.w)}</p></div></div>`}).join('')}
-$('#myths').addEventListener('click',e=>{const b=e.target.closest('[data-my]');if(!b)return;const i=+b.dataset.my;if(S.mitos[i]!=null)return;S.mitos[i]=b.dataset.g;const ok=(b.dataset.g==='f')===MITOS[i].f;if(ok){sfx('ok');addCoins(2)}else sfx('no');renderMyths();if(S.mitos.every(x=>x!=null))unlock('mitos');save();refit()});
+/* S.mitos: 'f'/'m' = tebakan peserta, 'x' = jawaban dibuka tanpa tebakan, null = tertutup */
+function renderMyths(){const tebak=S.mitos.map((g,i)=>[g,MITOS[i].f]).filter(([g])=>g==='f'||g==='m'),right=tebak.filter(([g,f])=>(g==='f')===f).length;
+ $('#mscore').textContent=tebak.length?`Tebakan tepat: ${right} dari ${tebak.length}`:'Belum ada tebakan';
+ $('#myths').innerHTML=MITOS.map((m,i)=>{const g=S.mitos[i];if(g==null)return `<div class="myth" data-mk="${i}"><span class="n">${i+1}</span><p class="t">${esc(m.t)}</p><div class="mb"><button class="btn green" data-my="${i}" data-g="f">Fakta</button><button class="btn red" data-my="${i}" data-g="m">Mitos</button></div></div>`;
+  const ok=(g==='f')===m.f;return `<div class="myth ${m.f?'fakta':'mitos'}" data-mk="${i}"><span class="n">${i+1}</span><p class="t">${esc(m.t)}</p><div class="verd"><span class="stamp">${m.f?'FAKTA':'MITOS'}</span><p>${g==='x'?'':ok?'Tebakan tepat! ':'Belum tepat. '}${esc(m.w)}</p></div></div>`}).join('')}
+function setMyth(i,g){S.mitos[i]=g;if(g==='f'||g==='m'){if((g==='f')===MITOS[i].f){sfx('ok');addCoins(2)}else sfx('no')}else sfx(g?'jump':'select');renderMyths();if(S.mitos.every(x=>x!=null))unlock('mitos');save();refit()}
+$('#myths').addEventListener('click',e=>{const b=e.target.closest('[data-my]'),k=e.target.closest('[data-mk]');if(b)setMyth(+b.dataset.my,b.dataset.g);else if(k){const i=+k.dataset.mk;setMyth(i,S.mitos[i]==null?'x':null)}});
 
 /* ---------- level 5: Bloom to mechanic ---------- */
 function renderBloom(){$('#bsteps').innerHTML=BLOOM.map((b,i)=>`<button class="stair${S.blSeen.includes(i)?' seen':''}" style="--c:${b.c};--i:${i}" data-bl="${i}" aria-pressed="${S.bl===i}"><b>${b.k}</b>${b.n}</button>`).join('');
  const b=BLOOM[S.bl],d=$('#bdet');d.style.setProperty('--c',b.c);
  d.innerHTML=`<h3><span class="k">${b.k}</span>${b.n}</h3><p class="v">Kata kerja: ${esc(b.v)}</p><div><p class="small" style="margin-bottom:.3rem">Mekanik yang cocok</p><div class="mchips">${b.m.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div><div class="ex2"><b>Tujuan:</b> ${esc(b.tp)}</div><div class="ex2"><b>Game:</b> ${esc(b.g)}</div>`}
-$('#bsteps').addEventListener('click',e=>{const b=e.target.closest('[data-bl]');if(!b)return;S.bl=+b.dataset.bl;if(!S.blSeen.includes(S.bl))S.blSeen.push(S.bl);sfx('jump');renderBloom();if(S.blSeen.length>=3)unlock('bloom');save()});
+$('#bsteps').addEventListener('click',e=>{const b=e.target.closest('[data-bl]');if(!b)return;setBloom(+b.dataset.bl)});
+function setBloom(i){S.bl=i;if(!S.blSeen.includes(i))S.blSeen.push(i);sfx('jump');renderBloom();if(S.blSeen.length>=3)unlock('bloom');save()}
 
 /* ---------- level 6: flow and juice ---------- */
 const FZ=18;
@@ -357,12 +363,31 @@ addEventListener('hashchange',()=>{const j=SL.findIndex(s=>s.id===location.hash.
 /* ---------- step-by-step next/prev (CV walks through its timeline and tabs first) ---------- */
 const cvLast=()=>CV.jalan.length-1;
 function cvNextLabel(){if(S.cvT===0&&S.cvY<cvLast())return String(CV.jalan[S.cvY+1][0]);if(S.cvT<CVT.length-1)return CVT[S.cvT+1];return SL[S.i+1]?SL[S.i+1].tab:''}
-function stepNext(){if(SL[S.i].id==='cv'&&!busy){if(S.cvT===0&&S.cvY<cvLast()){S.cvY++;sfx('jump');renderCV();save();return}if(S.cvT<CVT.length-1){S.cvT++;sfx('select');renderCV();save();return}}
- if(SL[S.i].id==='alur'&&!busy&&S.step<ROAD.length-1){setStep(S.step+1);return}
- const n=S.i+1;if(SL[n]&&SL[n].id==='cv'){S.cvT=0;S.cvY=0;renderCV()}if(SL[n]&&SL[n].id==='alur'){S.step=0;renderRoad()}go(n)}
-function stepPrev(){if(SL[S.i].id==='cv'&&!busy){if(S.cvT>0){S.cvT--;if(S.cvT===0)S.cvY=cvLast();sfx('select');renderCV();save();return}if(S.cvY>0){S.cvY--;sfx('jump');renderCV();save();return}}
- if(SL[S.i].id==='alur'&&!busy&&S.step>0){setStep(S.step-1);return}
- const n=S.i-1;if(SL[n]&&SL[n].id==='cv'){S.cvT=CVT.length-1;renderCV()}if(SL[n]&&SL[n].id==='alur'){S.step=ROAD.length-1;S.stepMax=Math.max(S.stepMax,S.step);renderRoad()}go(n)}
+/* Panah kanan dan kiri menelusuri isi tab dulu, baru pindah tab.
+   maju/mundur: true bila masih ada langkah di tab ini. awal/akhir: keadaan saat tab dimasuki dari kiri/kanan. */
+const LANGKAH={
+ cv:{maju(){if(S.cvT===0&&S.cvY<cvLast()){S.cvY++;sfx('jump')}else if(S.cvT<CVT.length-1){S.cvT++;sfx('select')}else return false;renderCV();save();return true},
+  mundur(){if(S.cvT>0){S.cvT--;if(S.cvT===0)S.cvY=cvLast();sfx('select')}else if(S.cvY>0){S.cvY--;sfx('jump')}else return false;renderCV();save();return true},
+  awal(){S.cvT=0;S.cvY=0;renderCV()},akhir(){S.cvT=CVT.length-1;renderCV()}},
+ unsur:{maju(){const c=S.chest.indexOf(1);if(c>=CH.length-1)return false;setChest(c+1);return true},
+  mundur(){const c=S.chest.indexOf(1);if(c<0)return false;setChest(c-1);return true},
+  awal(){S.chest=[0,0,0,0];renderChests()},akhir(){S.chest=[0,0,0,1];renderChests()}},
+ menu:{maju(){if(S.g>=G.length-1)return false;sfx('select');pickGame(S.g+1);return true},
+  mundur(){if(S.g<=0)return false;sfx('select');pickGame(S.g-1);return true},
+  awal(){pickGame(0)},akhir(){pickGame(G.length-1)}},
+ manfaat:{maju(){const c=S.mitos.findIndex(x=>x==null);if(c<0)return false;setMyth(c,'x');return true},
+  mundur(){const c=S.mitos.findLastIndex(x=>x!=null);if(c<0)return false;setMyth(c,null);return true},
+  awal(){S.mitos=MITOS.map(()=>null);renderMyths()},akhir(){S.mitos=S.mitos.map(x=>x??'x');renderMyths()}},
+ bloom:{maju(){if(S.bl>=BLOOM.length-1)return false;setBloom(S.bl+1);return true},
+  mundur(){if(S.bl<=0)return false;setBloom(S.bl-1);return true},
+  awal(){S.bl=0;renderBloom()},akhir(){S.bl=BLOOM.length-1;renderBloom()}},
+ alur:{maju(){if(S.step>=ROAD.length-1)return false;setStep(S.step+1);return true},
+  mundur(){if(S.step<=0)return false;setStep(S.step-1);return true},
+  awal(){S.step=0;renderRoad()},akhir(){S.step=ROAD.length-1;S.stepMax=Math.max(S.stepMax,S.step);renderRoad()}}
+};
+function langkah(arah){if(busy)return;const L=LANGKAH[SL[S.i].id];if(L&&(arah>0?L.maju():L.mundur()))return;
+ const n=S.i+arah,M=SL[n]&&LANGKAH[SL[n].id];if(M)arah>0?M.awal():M.akhir();go(n)}
+const stepNext=()=>langkah(1),stepPrev=()=>langkah(-1);
 
 /* ---------- Pakai prompt di Gemini, ChatGPT, Claude ---------- */
 $('#aiCards').innerHTML=PAKAI.map(p=>`<div class="panel aic ${p.k}"><div class="aih"><div><h3>${p.n}</h3><small>${esc(p.a)}</small></div><a class="btn" href="https://${p.u}" target="_blank" rel="noopener">Buka</a></div><ol>${p.l.map((x,i)=>`<li><span class="kn">${i+1}</span><span>${x}</span></li>`).join('')}</ol><p class="ainote">${esc(p.c)}</p></div>`).join('');
