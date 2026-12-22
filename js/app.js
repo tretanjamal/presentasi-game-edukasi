@@ -230,7 +230,7 @@ function renderBloom(){$('#bsteps').innerHTML=BLOOM.map((b,i)=>`<button class="s
  const b=BLOOM[S.bl],d=$('#bdet');d.style.setProperty('--c',b.c);
  d.innerHTML=`<h3><span class="k">${b.k}</span>${b.n}</h3><p class="v">Kata kerja: ${esc(b.v)}</p><div><p class="small" style="margin-bottom:.3rem">Mekanik yang cocok</p><div class="mchips">${b.m.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div><div class="ex2"><b>Tujuan:</b> ${esc(b.tp)}</div><div class="ex2"><b>Game:</b> ${esc(b.g)}</div>`}
 $('#bsteps').addEventListener('click',e=>{const b=e.target.closest('[data-bl]');if(!b)return;setBloom(+b.dataset.bl)});
-function setBloom(i){S.bl=i;if(!S.blSeen.includes(i))S.blSeen.push(i);sfx('jump');renderBloom();if(S.blSeen.length>=3)unlock('bloom');save()}
+function setBloom(i){S.bl=i;if(!S.blSeen.includes(i))S.blSeen.push(i);sfx('jump');renderBloom();if(S.blSeen.length>=3)unlock('bloom');save();refit()}
 
 /* ---------- level 6: flow and juice ---------- */
 const FZ=18;
@@ -381,6 +381,12 @@ const LANGKAH={
  bloom:{maju(){if(S.bl>=BLOOM.length-1)return false;setBloom(S.bl+1);return true},
   mundur(){if(S.bl<=0)return false;setBloom(S.bl-1);return true},
   awal(){S.bl=0;renderBloom()},akhir(){S.bl=BLOOM.length-1;renderBloom()}},
+ umpan:{maju(){if(S.fbl>=FB.lv.length-1)return false;setFb(S.fbl+1);return true},
+  mundur(){if(S.fbl<=0)return false;setFb(S.fbl-1);return true},
+  awal(){S.fbl=0;renderFB()},akhir(){S.fbl=FB.lv.length-1;renderFB()}},
+ refleksi:{maju(){if(S.rf>=REFL.length-1)return false;setRf(S.rf+1);return true},
+  mundur(){if(S.rf<=0)return false;setRf(S.rf-1);return true},
+  awal(){S.rf=0;renderRefl()},akhir(){S.rf=REFL.length-1;renderRefl()}},
  alur:{maju(){if(S.step>=ROAD.length-1)return false;setStep(S.step+1);return true},
   mundur(){if(S.step<=0)return false;setStep(S.step-1);return true},
   awal(){S.step=0;renderRoad()},akhir(){S.step=ROAD.length-1;S.stepMax=Math.max(S.stepMax,S.step);renderRoad()}}
@@ -436,7 +442,8 @@ function renderFB(){const L=FB.lv[S.fbl];
  $('#fbBar').style.width=L.m+'%';$('#fbWhy').innerHTML=`<b>${esc(L.n)}:</b> ${esc(L.w)}`;
  $('#fbCiri').innerHTML=FB.ciri.map((c,i)=>`<div><span>${i+1}</span><p><b>${esc(c[0])}</b>${esc(c[1])}</p></div>`).join('');
  $('#fbPrompt').textContent=FB.prompt}
-$('#fbLv').addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if(!b)return;S.fbl=+b.dataset.fb;if(!S.fbSeen.includes(S.fbl))S.fbSeen.push(S.fbl);sfx(S.fbl===2?'ok':'select');renderFB();if(S.fbSeen.length>=3)unlock('umpan');save()});
+$('#fbLv').addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if(!b)return;setFb(+b.dataset.fb)});
+function setFb(i){S.fbl=i;if(!S.fbSeen.includes(i))S.fbSeen.push(i);sfx(i===2?'ok':'select');renderFB();if(S.fbSeen.length>=3)unlock('umpan');save();refit()}
 $('#fbCopy').onclick=()=>copyText(FB.prompt,$('#fbPrompt'));
 
 /* ---------- level 9: reflection cycle ---------- */
@@ -448,7 +455,7 @@ function renderRefl(){const P=[[200,70],[330,200],[200,330],[70,200]];
  $('#rfSvg').innerHTML=o;const r=REFL[S.rf];const d=$('#rfDet');d.style.setProperty('--c',r.c);
  d.innerHTML=`<span class="tag" style="background:${r.c}">Langkah ${S.rf+1} dari 4</span><h3>${esc(r.n)}: ${esc(r.s)}</h3><p class="lead" style="color:var(--ink)">${esc(r.d)}</p><p class="small" style="margin-top:.5rem">${S.rf===0?'Yang dilakukan':'Pertanyaan pemantik untuk guru'}</p><ul class="rfq">${r.q.map(q=>`<li>${esc(q)}</li>`).join('')}</ul><div class="row" style="margin-top:.6rem"><button class="btn gold" data-rfn>${S.rf<3?'Langkah berikutnya':'Ulang dari Main'}</button></div>`
  const K=KASUS;$('#rfCase').style.setProperty('--c',r.c);$('#rfCase').innerHTML=`<span class="tag gold">Studi kasus</span><div class="kgame">${ic(K.ic)}<div><b>${esc(K.g)}</b><small>${esc(K.m)}</small></div></div><p class="kctx">${esc(K.k)}</p><p class="small">Langkah ${S.rf+1}: ${esc(r.n)}</p><div class="kchat">${K.s[S.rf].map((x,i)=>`<div class="kb ${x[0]==='Murid'?'m':x[0]==='Guru'?'g':'n'}" style="--d:${i*120}ms"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')}</div>`}
-function setRf(i){S.rf=i;if(!S.rfSeen.includes(i))S.rfSeen.push(i);sfx('jump');renderRefl();if(S.rfSeen.length>=4)unlock('refleksi');save()}
+function setRf(i){S.rf=i;if(!S.rfSeen.includes(i))S.rfSeen.push(i);sfx('jump');renderRefl();if(S.rfSeen.length>=4)unlock('refleksi');save();refit()}
 $('#rfSvg').addEventListener('click',e=>{const g=e.target.closest('[data-rf]');if(g)setRf(+g.dataset.rf)});
 $('#rfSvg').addEventListener('keydown',e=>{const g=e.target.closest('[data-rf]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();setRf(+g.dataset.rf)}});
 $('#rfDet').addEventListener('click',e=>{if(e.target.closest('[data-rfn]'))setRf((S.rf+1)%4)});
