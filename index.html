@@ -341,6 +341,7 @@
           <div class="panel form">
             <div class="f full"><span>Cara main di kelas</span><div class="mpick" id="f-mode" role="group" aria-label="Cara main di kelas"></div></div>
             <label class="f full">Materi <small>(satu per baris; boleh kosong)</small><textarea id="f-materi" rows="3"></textarea></label>
+            <div class="f full matx"><label class="cek"><input type="checkbox" id="f-tambah">AI boleh menambah contoh, nanti saya periksa</label><p id="bossNote" class="bnote" aria-live="polite" hidden></p></div>
             <div class="f full"><span>Fitur tambahan</span><div class="chips" id="f-fit" role="group" aria-label="Fitur tambahan"></div></div>
             <label class="f full">Instruksi tambahan <small>(custom prompt)</small><textarea id="f-custom" rows="2" placeholder="Contoh: Tokoh utamanya kucing oranye bernama Si Oren. Tambahkan mode dua pemain."></textarea></label>
             <div class="row full"><button class="btn blue" id="gacha">Putar ide acak</button></div>
@@ -351,6 +352,7 @@
             <pre class="code tall" id="bossOut"></pre><textarea class="code tall" id="bossEdit" hidden aria-label="Edit prompt manual" spellcheck="false"></textarea>
             <p class="small manual" id="manNote" hidden>Diedit manual. Formulir tidak dipakai sampai Anda menekan Kembalikan.</p>
             <div class="row pbtn"><button class="btn gold" id="copyBoss">Salin prompt</button><button class="btn" id="editBoss">Edit manual</button><button class="btn" id="autoBoss" hidden>Kembalikan</button><button class="btn" id="dlBoss">Unduh .txt</button></div>
+            <div class="poles" id="polesRow"><p><b>Game sudah jadi?</b> Kirim prompt poles ini satu per satu di obrolan yang sama.</p><div><button class="btn" data-pl="0">1. Tampilan</button><button class="btn" data-pl="1">2. Keseruan</button><button class="btn" data-pl="2">3. Materi</button></div></div>
           </div>
         </div>
       </div>
@@ -436,6 +438,7 @@
 </dialog>
 
 <script src="js/data.js"></script>
+<script src="js/prompt.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/demos.js"></script>
 <script src="js/app.js"></script>

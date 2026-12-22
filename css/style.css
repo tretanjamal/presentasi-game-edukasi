@@ -1096,3 +1096,12 @@ img{-webkit-user-drag:none}
 .metxt .endcv a.elink{font-size:.85rem;padding:.1rem .7rem}
 .hero .kbox{grid-column:1/-1;border-top:2px dashed var(--line);padding-top:.15rem}
 .hero .kbox .kttl{margin-top:.4rem}
+/* v9: Boss, catatan materi dan prompt poles */
+.matx{display:grid;gap:.25rem}
+.bossg .cek{display:flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.bossg .cek input{width:1.15rem;height:1.15rem;min-height:0;padding:0;flex:none;accent-color:var(--blue2)}
+.bnote{font-size:.78rem;font-weight:700;line-height:1.3;color:#7a4300;background:#fff1d0;border-radius:10px;padding:.3rem .55rem}
+.poles{display:grid;gap:.35rem;border-top:2px dashed var(--line);padding-top:.45rem}
+.poles p{font-size:.8rem;line-height:1.3}
+.poles>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+.poles .btn{padding:.2em .4em;font-size:.84rem;min-height:36px;white-space:nowrap}

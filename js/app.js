@@ -293,63 +293,7 @@ function renderModePick(){$('#f-mode').innerHTML=MODES.map((m,i)=>`<button type=
 function renderFit(){$('#f-fit').innerHTML=FIT.map((x,i)=>`<button type="button" data-fit="${i}" aria-pressed="${S.form.fit.includes(i)}" title="${esc(x.p)}">${esc(x.n)}</button>`).join('')}
 const filled=()=>HPF.filter(k=>String(S.form[k]).trim()).length;
 let lastFilled=-1;
-function bossPrompt(){const f=S.form,g=gen(),md=MODES[+f.mode]||MODES[0],m=String(f.materi).trim(),cu=String(f.custom||'').trim(),fit=f.fit.map(i=>FIT[i]).filter(Boolean);
- const n=m?m.split('\n').filter(x=>x.trim()).length:0;let k=9;const sec=t=>`\n${++k}. ${t}\n`;
- return `Bertindaklah sebagai tim studio game edukasi profesional: game designer, desainer pembelajaran, ilustrator, animator, sound designer, dan programmer front-end senior. Buatkan satu game edukasi lengkap berkualitas rilis studio, bukan prototipe.
-
-1. FORMAT TEKNIS (wajib)
-- Satu file HTML tunggal berisi HTML, CSS, dan JavaScript. Tanpa library, framework, gambar, font, atau file suara dari luar: semua grafis dibuat dengan SVG, Canvas, atau CSS, dan semua suara dengan Web Audio API.
-- Panggung game 16:9 berukuran logis 1920×1080 yang diskalakan otomatis agar pas di layar mana pun (letterbox, tidak terpotong, tanpa scroll). Semua posisi dan ukuran dihitung dalam koordinat panggung.
-- Tajam di proyektor, laptop, dan HP yang dimiringkan. Berjalan offline di Chrome, Edge, dan Safari terbaru tanpa error di konsol.
-- Animasi memakai requestAnimationFrame dengan delta time agar mulus 60 fps.
-
-2. IDENTITAS GAME
-- Sasaran: murid ${f.kelas||'(isi kelas)'}, mata pelajaran ${f.mapel||'(isi mapel)'}.
-- Tujuan pembelajaran: ${f.tp||'(isi tujuan pembelajaran)'}
-- Tema dan tokoh: ${f.tema||'bebas, dekat dengan dunia murid Indonesia'}. Buat judul game yang menarik sesuai tema.
-- Gaya visual: ${(GAYA[+f.gaya]||GAYA[0]).p}.
-
-3. GENRE DAN MEKANIK
-- Genre: ${g.n}. ${g.p}
-- Materi pelajaran menjadi inti mekanik: pemain hanya bisa maju bila memahami materi, bukan kuis yang ditempel di atas game.
-- Loop inti singkat: tantangan, aksi, umpan balik instan, kemajuan (5 sampai 15 detik per putaran).
-- Panjang permainan: ${(LEVELS[+f.level]||LEVELS[0]).p}. Level pertama adalah tutorial interaktif yang sangat mudah, lalu kesulitan naik bertahap (kecepatan, jumlah pengecoh, batas waktu).
-- Sistem nilai: ${UMPAN[+f.umpan]||UMPAN[0]}. Tambahkan combo untuk jawaban benar beruntun.
-
-4. MATERI
-${m?`Gunakan hanya materi berikut (${n} butir) dan jangan menambah fakta lain:\n${m}`:'Buat 15 butir materi yang akurat, sesuai tujuan pembelajaran dan tingkat kelas.'}
-- Simpan semua materi dalam satu konstanta di bagian paling atas script, dengan komentar cara menggantinya, agar guru bisa mengganti materi tanpa menyentuh logika.
-- Setiap butir punya penjelasan satu kalimat yang ramah untuk ditampilkan saat jawaban salah.
-- Acak urutan butir dan posisi jawaban di setiap permainan.
-
-5. CARA MAIN DI KELAS
-${md.p}
-
-6. ALUR LAYAR
-Layar judul dengan logo beranimasi serta tombol Main, Cara Bermain, dan Suara; cara bermain bergambar (maksimal 3 langkah); permainan dengan HUD (skor, combo, nyawa atau waktu, level, progres); jeda (tombol jeda atau Esc); hasil level (bintang 1 sampai 3, skor, tombol lanjut dan ulang); layar akhir berisi rekap materi yang masih salah dan tombol main lagi. Perpindahan antarlayar memakai transisi halus.
-
-7. KUALITAS VISUAL
-- Palet warna terkurasi yang konsisten dan kontras tinggi. Latar berlapis dengan parallax halus.
-- Karakter atau maskot SVG dengan animasi diam (bernapas, berkedip) dan reaksi senang atau sedih.
-- Juice: tombol memantul saat ditekan, partikel dan konfeti saat benar, getar layar ringan saat salah, angka skor melayang, easing yang halus.
-- Antarmuka modern: panel bersudut bulat, bayangan lembut, ikon SVG buatan sendiri (bukan emoji).
-- Teks utama minimal 40 px pada panggung 1920×1080, memakai font sistem yang tebal dan mudah dibaca.
-
-8. AUDIO
-- Efek suara Web Audio untuk klik, benar, salah, combo, naik level, dan menang.
-- Musik latar ceria hasil sintesis yang berulang mulus dan bisa dimatikan; tombol suara selalu terlihat. Suara baru mulai setelah interaksi pertama.
-
-9. KONTROL DAN AKSESIBILITAS
-- Bisa dimainkan dengan mouse, sentuhan, dan keyboard (angka 1 sampai 4, panah, Spasi, Enter). Area sentuh minimal 120 px pada panggung.
-- Ada tombol layar penuh. Benar dan salah ditandai ikon dan teks, tidak hanya warna.
-- Bahasa Indonesia yang sederhana, ramah, dan sesuai usia murid.
-- Simpan skor tertinggi dan pengaturan suara di localStorage, dan tetap berjalan bila localStorage diblokir.
-${fit.length?sec('FITUR TAMBAHAN')+fit.map(x=>'- '+x.p).join('\n')+'\n':''}${sec('KODE DAN PENGIRIMAN')}- Struktur kode rapi: CONFIG dan MATERI, STATE, SCENE, RENDER, AUDIO, INPUT, dengan komentar singkat berbahasa Indonesia.
-- Tanpa placeholder, TODO, atau fitur setengah jadi. Kirim file HTML lengkap dalam satu blok kode.
-- Bila jawaban terpotong, saya akan mengetik "lanjutkan"; teruskan tepat dari baris terakhir tanpa mengulang dari awal.
-- Sebelum mengirim, periksa sendiri: tidak ada error, semua tombol berfungsi, game bisa dimainkan sampai selesai, dan kunci jawaban benar.
-${cu?sec('INSTRUKSI TAMBAHAN DARI GURU (utamakan bila bertentangan dengan poin lain)')+cu+'\n':''}
-Setelah kode, tuliskan singkat: cara memainkan, cara mengganti materi, dan daftar kunci jawaban untuk saya periksa.`}
+const bossPrompt=()=>GE.prompt.build(S.form);
 const curPrompt=()=>S.manual??bossPrompt();
 function hitBoss(txt){const b=$('#boss');b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');const d=document.createElement('span');d.className='dmg';d.textContent=txt;b.append(d);setTimeout(()=>d.remove(),900)}
 function renderBoss(){const f=S.form,g=gen(),md=MODES[+f.mode]||MODES[0],n=filled();
@@ -359,6 +303,8 @@ function renderBoss(){const f=S.form,g=gen(),md=MODES[+f.mode]||MODES[0],n=fille
  $('#gDesc').innerHTML=`<b>${esc(g.n)}.</b> ${esc(g.p)}`;
  const mt=String(f.materi).trim(),fit=f.fit.map(i=>FIT[i]).filter(Boolean).map(x=>x.n),cu=String(f.custom||'').trim();
  $('#cartLbl').innerHTML=`<h3>${esc(g.n)}: ${esc(f.tema||'tema bebas')}</h3><div class="lbl"><p><b>Layar:</b> 16:9, 1920×1080</p><p><b>Main:</b> ${esc(md.n)}</p><p><b>Gaya:</b> ${esc((GAYA[+f.gaya]||GAYA[0]).n)}</p><p><b>Panjang:</b> ${esc((LEVELS[+f.level]||LEVELS[0]).n)}</p><p class="w"><b>Materi:</b> ${mt?mt.split('\n').filter(x=>x.trim()).length+' butir dari guru':'dibuat AI, diperiksa guru'} · <b>Fitur:</b> ${fit.length?esc(fit.join(', ')):'standar'}${cu?' + instruksi khusus':''}</p></div>`;
+ const ct=GE.prompt.catatan(f);$('#bossNote').hidden=!ct.length;$('#bossNote').textContent=ct.join(' ');
+ $('#f-tambah').checked=!!f.tambah;
  renderPromptBox()}
 function renderPromptBox(){const man=S.manual!=null,t=curPrompt();$('#bossOut').hidden=man;$('#bossEdit').hidden=!man;$('#manNote').hidden=!man;$('#autoBoss').hidden=!man;$('#editBoss').hidden=man;
  $('#pTag').textContent=man?'Prompt manual':'Prompt studio, siap tempel';if(man){if($('#bossEdit').value!==t)$('#bossEdit').value=t}else $('#bossOut').textContent=t;
@@ -366,6 +312,8 @@ function renderPromptBox(){const man=S.manual!=null,t=curPrompt();$('#bossOut').
 FIDS.forEach(k=>{$('#f-'+k).addEventListener('input',e=>{S.form[k]=NUM.includes(k)?+e.target.value:e.target.value;renderBoss();save()})});
 $('#f-mode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.form.mode=+b.dataset.m;sfx('select');renderModePick();renderBoss();save()});
 $('#f-fit').addEventListener('click',e=>{const b=e.target.closest('[data-fit]');if(!b)return;const i=+b.dataset.fit,a=S.form.fit;const j=a.indexOf(i);if(j>=0)a.splice(j,1);else{a.push(i);a.sort((x,y)=>x-y)}sfx(j>=0?'select':'coin');renderFit();renderBoss();save()});
+$('#f-tambah').addEventListener('change',e=>{S.form.tambah=e.target.checked;sfx('select');renderBoss();save()});
+$('#polesRow').addEventListener('click',async e=>{const b=e.target.closest('[data-pl]');if(!b)return;const p=GE.prompt.poles(S.form)[+b.dataset.pl];await copyText(p.t)});
 $('#gacha').onclick=()=>{const r=n=>Math.floor(Math.random()*n);const f=S.form;f.jenis=GEN[r(GEN.length)].id;f.tema=TEMA[r(TEMA.length)];f.gaya=r(GAYA.length);f.umpan=r(UMPAN.length);f.level=r(LEVELS.length);
  const pool=FIT.map((x,i)=>i).sort(()=>Math.random()-.5);f.fit=pool.slice(0,2+r(3)).sort((x,y)=>x-y);fillForm();renderBoss();sfx('coin');save()};
 $('#editBoss').onclick=()=>{S.manual=bossPrompt();sfx('select');renderPromptBox();const t=$('#bossEdit');t.focus();t.setSelectionRange(0,0);t.scrollTop=0;save()};
