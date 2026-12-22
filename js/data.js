@@ -21,6 +21,8 @@ GE.data = {
   {id:'alur',tab:'Alur kerja',n:'11',card:'Level 11',lv:'Alur kerja bersama AI'},
   {id:'cek',tab:'Cek & perbaiki',n:'12',card:'Level 12',lv:'Cek dan perbaiki'},
   {id:'boss',tab:'Boss',n:'',card:'Boss',lv:'Rancang game-mu'},
+  {id:'pakai',tab:'Pakai prompt',n:'',card:'Pakai prompt',lv:'Dari prompt menjadi game'},
+  {id:'kirim',tab:'Kirim karya',n:'',card:'Kirim karya',lv:'Kirim game ke Taneyan'},
   {id:'selesai',tab:'Selesai',n:'',card:'Selesai',lv:'Level selesai'}
  ],
  BD: [
@@ -103,12 +105,12 @@ GE.data = {
   {n:'Minta ke AI',t:'2–5 menit',d:'Tempel prompt di asisten AI, lalu tunggu sampai kode selesai ditulis dan game tampil.',h:'Versi pertama game.',tip:'Kode game kelas studio panjang. Bila terpotong, ketik: lanjutkan tepat dari baris terakhir.',ai:true},
   {n:'Coba main',t:'10 menit',d:'Mainkan sampai selesai. Periksa kunci jawaban, ejaan, dan tampilannya di layar yang akan dipakai.',h:'Daftar hal yang perlu diperbaiki.',tip:'AI bisa salah. Guru tetap pemeriksa isi materi.'},
   {n:'Minta perbaikan',t:'5–10 menit',d:'Sampaikan satu perbaikan per pesan dengan bahasa sehari-hari. Lihat Level 12.',h:'Game yang sudah dirapikan.',tip:'Sebut letak masalahnya: soal nomor berapa, tombol yang mana.'},
-  {n:'Pakai di kelas',t:'5 menit',d:'Untuk proyektor, buka game di laptop guru. Untuk HP murid, bagikan tautan lewat fitur bagikan di asisten AI, lalu kirim ke grup kelas.',h:'Game yang dimainkan murid.',tip:'Uji tautannya di HP sendiri sebelum dikirim ke grup kelas.'}
+  {n:'Pakai di kelas',t:'5 menit',d:'Untuk proyektor, buka game di laptop guru. Untuk HP murid, kirim tautan gamenya ke grup kelas, misalnya dari Taneyan setelah karyanya terbit.',h:'Game yang dimainkan murid.',tip:'Uji tautannya di HP sendiri sebelum dikirim ke grup kelas.'}
  ],
  AIS: [
-  ['Claude','game tampil sebagai Artifact dan bisa dipublikasikan menjadi tautan.'],
+  ['Claude','game tampil sebagai Artifact di samping obrolan.'],
   ['Gemini','pilih Canvas agar game tampil dan bisa dicoba langsung.'],
-  ['ChatGPT','pakai Canvas atau minta pratinjau untuk melihat hasilnya.']
+  ['ChatGPT','klik Preview di kotak kode untuk mencoba game.']
  ],
  CR: [
   {n:'Isi materi dan kunci jawaban benar',f:'Periksa setiap soal. Tunjukkan nomor yang salah ke AI beserta jawaban yang benar.'},
@@ -140,7 +142,28 @@ GE.data = {
    {id:'yt',nm:'YouTube',h:'@tretanjamalkbb',url:'https://www.youtube.com/@tretanjamalkbb'},
    {id:'ln',nm:'Lynk.id',h:'lynk.id/tretanjamal',url:'https://lynk.id/tretanjamal'}],
   api:'https://script.google.com/macros/s/AKfycbwvieFkwQEE0QR81bC9oEosrfdNqbx9xPWEQdMY2UBIczq-VIgMGR3-awfr32KDQ-k/exec'},
- F0: {mapel:'IPAS',kelas:'Kelas 4 SD',tp:'Murid dapat membedakan sampah organik dan anorganik.',jenis:'tangkap',tema:'Petugas kebersihan sekolah',gaya:0,level:0,fit:[0,1,2],custom:'',materi:'kulit pisang: organik\nbotol plastik: anorganik\ndaun kering: organik\nkaleng minuman: anorganik\nsisa nasi: organik\nkantong kresek: anorganik\nranting pohon: organik\nbotol kaca: anorganik\nkulit telur: organik\ngelas plastik: anorganik\ntulang ikan: organik\nban bekas: anorganik',tambah:false,mode:1,umpan:0},
+ /* Tab Pakai prompt. Nama tombol dicek di halaman bantuan resmi ketiganya, 22 Desember 2026. */
+ PAKAI: [
+  {n:'Gemini',u:'gemini.google.com',k:'gem',a:'Akun Google atau belajar.id',
+   l:['Klik tanda <b>+</b> di kotak pesan, lalu pilih <b>Canvas</b>.','Tempel prompt dengan <b>Ctrl + V</b>, lalu kirim.','Game muncul di panel kanan. Mainkan sampai selesai.','Klik <b>Kode</b> di kanan atas panel, lalu salin semua kodenya.'],
+   c:'Tautan dari tombol Bagikan dibuka lewat browser, bukan aplikasi Gemini.'},
+  {n:'ChatGPT',u:'chatgpt.com',k:'gpt',a:'Akun ChatGPT atau Google',
+   l:['Mulai obrolan baru, tempel prompt, lalu kirim.','Tunggu sampai kotak kode HTML selesai ditulis.','Klik <b>Preview</b> di kotak kode, lalu mainkan sampai selesai.','Klik <b>Copy</b> di kotak kode untuk menyalin semua kodenya.'],
+   c:'Tidak perlu mencari Canvas. Pratinjaunya sekarang ada di kotak kode.'},
+  {n:'Claude',u:'claude.ai',k:'cla',a:'Akun Claude atau Google',
+   l:['Sekali saja: di <b>Settings, Capabilities</b>, nyalakan pembuatan file.','Tempel prompt di obrolan baru, lalu kirim.','Game terbuka sebagai <b>Artifact</b>. Mainkan sampai selesai.','Ketik: <b>berikan file HTML-nya</b>, lalu unduh.'],
+   c:'Akun gratis belum bisa membagikan tautan game. Bagikan filenya.'}
+ ],
+ /* Tab Kirim karya. t = detik mulai bagian itu di video tutor; tanpa t = tidak ada di video. */
+ KIRIM: [
+  {n:'Siapkan filenya',d:'Game dalam satu file .html, paling besar 15 MB, dan tangkapan layar game yang mendatar untuk sampul.'},
+  {n:'Masuk ke taneyan.com',d:'Klik Akun, lalu Lanjutkan dengan Google. Pakai email belajar.id.',t:53.7},
+  {n:'Lengkapi data diri',d:'Foto, sekolah, WhatsApp, dan NIP atau NUPTK. Cukup sekali untuk semua kiriman.',t:89.3},
+  {n:'Isi identitas karya',d:'Klik Kirim, pilih Media Pembelajaran Interaktif. Isi judul, fase, mapel, topik, dan sampul.',t:104.9},
+  {n:'Unggah file HTML',d:'Pilih Unggah berkas, lalu coba gamenya di pratinjau.',t:127.4},
+  {n:'Periksa, lalu kirim',d:'Centang empat pernyataan, klik Kirim karya, lalu simpan kode lacaknya.',t:141.5}
+ ],
+ F0: {mapel:'IPAS',kelas:'Kelas 4 SD',tp:'Murid dapat membedakan sampah organik dan anorganik.',jenis:'tangkap',tema:'Petugas kebersihan sekolah',gaya:0,level:0,fit:[0,1,2],custom:'',materi:'',tambah:false,mode:1,umpan:0},
  /* Tab CV, diringkas dari yukmain.id/cv. */
  CV: {
   url:'https://yukmain.id/cv',
@@ -155,7 +178,7 @@ GE.data = {
    [2023,'Guru Penggerak',['Guru Penggerak, Kemendikdasmen','Google Certified Trainer','Apresiasi GTK Inovatif SMP, BBGP Jawa Timur']],
    [2024,'Membesarkan komunitas',['Ketua Komunitas Belajar Bersama','Komunitas Belajar Terbaik se-Indonesia','Wayground Super Trainer']],
    [2025,'Magister Pendidikan',['Magister Teknologi Pendidikan, Universitas Dr. Soetomo','Guru Pejuang Digital, Pusdatin Kemendikdasmen','Gemini Certified Educator']],
-   [2026,'Mendampingi guru',['Fasilitator digitalisasi pembelajaran, Direktorat SD','Microcredential Teaching Readiness with AI, Ohio State University','Mentor Inspiratif, Gemini Academy Impact Awards']]
+   [2026,'Mendampingi guru',['Fasilitator digitalisasi pembelajaran, Direktorat SD','Microcredential Teaching Readiness with AI, Ohio State University','Mentor Inspiratif, Gemini Academy Impact Awards','Kontributor Sumber Belajar Ruang Murid','Mengembangkan yukmain.id','Mengembangkan taneyan.com']]
   ],
   ahli:[
    ['Teknologi pendidikan','Desain instruksional, media interaktif, Google Workspace, LMS'],
@@ -226,9 +249,9 @@ GE.data = {
  ],
  /* Level 6: juice, efek kecil yang membuat game terasa hidup. */
  JUICE: ['Tombol memantul saat ditekan','Partikel dan konfeti saat benar','Angka skor melayang','Getar layar ringan saat salah','Efek suara Web Audio','Combo untuk jawaban beruntun'],
- /* Portal Taneyan (yukmain.id/taneyan, angka dilihat 6 Desember 2026). */
+ /* Portal Taneyan (taneyan.com, angka dilihat 6 Desember 2026). */
  TN: {
-  url:'https://yukmain.id/taneyan',
+  url:'https://taneyan.com',
   stats:[['107','karya terbit'],['75','guru kontributor'],['61','kali karya dipakai'],['336','pengunjung']],
   jenis:[['jenis-gim','Media Pembelajaran Interaktif','94 karya terbit'],['jenis-rpm','Perencanaan Pembelajaran','13 karya terbit'],['jenis-video','Video Pembelajaran','menunggu karya pertama']],
   mapel:[['IPAS',50],['Matematika',27],['Pendidikan Pancasila',14],['Bahasa Indonesia',6],['PJOK',4],['Pendidikan Agama',3],['Bahasa Inggris',2],['Koding dan KA',1]],

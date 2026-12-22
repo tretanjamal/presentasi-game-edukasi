@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261222">
 </head>
 <body>
 <div id="app">
@@ -102,7 +102,7 @@
     <section class="slide" id="s-taneyan" aria-label="Taneyan">
       <div class="wrap ym tn">
         <div class="panel browser">
-          <div class="bbar"><i></i><i></i><i></i><span class="url">https://yukmain.id/taneyan</span></div>
+          <div class="bbar"><i></i><i></i><i></i><span class="url">https://taneyan.com</span></div>
           <div class="tnhero">
             <div class="tnbrand"><img src="assets/img/tn/lambang.svg" alt=""><div><b>Taneyan</b><span>Tempat Aneka Karya Pembelajaran</span></div></div>
             <h2>Halaman bersama karya guru Sampang</h2>
@@ -116,7 +116,7 @@
           <div class="tnbaru"><h3 class="tnh">Baru terbit</h3><div class="tnnew" id="tnNew"></div></div>
         </div>
         <div class="ymside">
-          <div class="panel tnqr2"><img src="assets/img/qr-taneyan.svg" alt="Kode QR menuju yukmain.id/taneyan"><div><b>Pindai dan jelajahi!</b><p>Gim, video, dan perencanaan pembelajaran buatan guru Sampang.</p></div><span class="tnurl">yukmain.id/taneyan</span></div>
+          <div class="panel tnqr2"><img src="assets/img/qr-taneyan.svg?v=2" alt="Kode QR menuju taneyan.com"><div><b>Pindai dan jelajahi!</b><p>Gim, video, dan perencanaan pembelajaran buatan guru Sampang.</p></div><span class="tnurl">taneyan.com</span></div>
           <div class="panel ymfitp"><span class="tag tntag">Dari ruang kelas ke seluruh kabupaten</span><div class="tnalur" id="tnAlur"></div></div>
           <div class="panel cta tncta"><svg class="ic"><use href="#i-trophy"/></svg><p><b>Game buatan hari ini bisa terbit di Taneyan.</b> Kirim, dikurasi dengan rubrik, lalu dipakai rekan guru di kecamatan lain. Bisa dibuka di HP walau tanpa internet.</p></div>
         </div>
@@ -340,7 +340,7 @@
           </div>
           <div class="panel form">
             <div class="f full"><span>Cara main di kelas</span><div class="mpick" id="f-mode" role="group" aria-label="Cara main di kelas"></div></div>
-            <label class="f full">Materi <small>(satu per baris; boleh kosong)</small><textarea id="f-materi" rows="3"></textarea></label>
+            <label class="f full">Materi <small>(satu per baris; boleh kosong)</small><textarea id="f-materi" rows="3" placeholder="Contoh:&#10;kulit pisang: organik&#10;botol plastik: anorganik"></textarea></label>
             <div class="f full matx"><label class="cek"><input type="checkbox" id="f-tambah">AI boleh menambah contoh, nanti saya periksa</label><p id="bossNote" class="bnote" aria-live="polite" hidden></p></div>
             <div class="f full"><span>Fitur tambahan</span><div class="chips" id="f-fit" role="group" aria-label="Fitur tambahan"></div></div>
             <label class="f full">Instruksi tambahan <small>(custom prompt)</small><textarea id="f-custom" rows="2" placeholder="Contoh: Tokoh utamanya kucing oranye bernama Si Oren. Tambahkan mode dua pemain."></textarea></label>
@@ -353,6 +353,33 @@
             <p class="small manual" id="manNote" hidden>Diedit manual. Formulir tidak dipakai sampai Anda menekan Kembalikan.</p>
             <div class="row pbtn"><button class="btn gold" id="copyBoss">Salin prompt</button><button class="btn" id="editBoss">Edit manual</button><button class="btn" id="autoBoss" hidden>Kembalikan</button><button class="btn" id="dlBoss">Unduh .txt</button></div>
             <div class="poles" id="polesRow"><p><b>Game sudah jadi?</b> Kirim prompt poles ini satu per satu di obrolan yang sama.</p><div><button class="btn" data-pl="0">1. Tampilan</button><button class="btn" data-pl="1">2. Keseruan</button><button class="btn" data-pl="2">3. Materi</button></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-pakai" aria-label="Pakai prompt">
+      <div class="wrap">
+        <div class="head"><div><h2>Dari prompt menjadi game</h2><p class="lead">Pilih salah satu asisten AI. Paling nyaman dikerjakan di laptop.</p></div><div class="pakaimulai"><span>Belum menyalin prompt?</span><button class="btn gold" id="pakaiCopy">Salin prompt saya</button></div></div>
+        <div class="aicards" id="aiCards"></div>
+        <div class="aibawah">
+          <div class="panel aisimpan"><h3>Simpan kode menjadi file game</h3><ol><li><b>Buka Notepad</b><span>lalu tempel semua kodenya</span></li><li><b>Simpan sebagai</b><span>game.html, jenis Semua file</span></li><li><b>Klik dua kali</b><span>game terbuka di browser</span></li></ol></div>
+          <div class="panel aibantu"><h3>Kalau ada kendala</h3><ul><li><b>Kode terpotong</b><span>Ketik: lanjutkan</span></li><li><b>Ada yang salah</b><span>Sebut satu masalah per pesan</span></li><li><b>Kurang menarik</b><span>Kirim prompt poles dari babak Boss</span></li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s-kirim" aria-label="Kirim karya">
+      <div class="wrap">
+        <div class="head"><div><h2>Kirim game ke Taneyan</h2><p class="lead">Game sudah jadi dan sudah diuji? Kirim supaya bisa dimainkan murid di sekolah lain.</p></div></div>
+        <div class="kirimg">
+          <div class="panel kvid">
+            <video id="tutorVid" controls controlslist="nodownload" disablepictureinpicture playsinline preload="none" width="1280" height="720" poster="assets/video/tutor-taneyan.webp" aria-label="Video tutor mengirim karya ke Taneyan"><source src="assets/video/tutor-taneyan.mp4" type="video/mp4"></video>
+            <div class="kusai" id="kirimUsai"><b>Setelah dikirim</b><ol><li>Kurator memeriksa</li><li>Revisi bila diminta</li><li>Terbit dan dapat sertifikat</li></ol><p>Status dan catatan kurator ada di Akun saya, juga dikirim lewat email.</p></div>
+          </div>
+          <div class="kkanan">
+            <div class="panel ksteps"><h3>Enam langkah mengirim</h3><ol id="kirimSteps"></ol></div>
+            <div class="panel kbuka"><img src="assets/img/qr-taneyan.svg?v=2" alt="Kode QR menuju taneyan.com"><div><b>Kirim sekarang</b><p>Untuk guru PAUD, SD, SMP, dan SMA/SMK/MA di Kabupaten Sampang.</p></div><a class="btn gold" href="https://taneyan.com" target="_blank" rel="noopener">Buka taneyan.com</a></div>
           </div>
         </div>
       </div>
@@ -371,7 +398,7 @@
           <div class="panel"><span class="n">3</span><p>Periksa isinya, uji ke murid, lalu perbaiki.</p></div>
         </div>
         <div><h3 class="onsky" style="margin-bottom:.55rem">Lencana yang terbuka</h3><div class="badges" id="badges"></div></div>
-        <div class="panel contact"><div class="me"><img src="assets/img/foto.webp" alt=""><div class="metxt"><p class="endwho"><b id="endName"></b><a class="elink wa" href="https://wa.me/6282332734002" target="_blank" rel="noopener">WhatsApp 0823-3273-4002</a></p><p class="endask">Yuk, bagikan game buatan Bapak/Ibu agar dimainkan murid di sekolah lain:</p><span class="endlinks"><a id="endSite" class="elink ym" href="https://yukmain.id" target="_blank" rel="noopener"></a><a class="elink tn" href="https://yukmain.id/taneyan" target="_blank" rel="noopener">yukmain.id/taneyan</a></span><p class="endcv">Ingin kenal lebih dekat? Ini CV lengkap saya: <a class="elink cv" href="https://yukmain.id/cv" target="_blank" rel="noopener">yukmain.id/cv</a></p></div></div><div class="row"><button class="btn" data-go="0">Kembali ke peta</button><button class="btn gold" id="replay">Main lagi</button></div></div>
+        <div class="panel contact"><div class="me"><img src="assets/img/foto.webp" alt=""><div class="metxt"><p class="endwho"><b id="endName"></b><a class="elink wa" href="https://wa.me/6282332734002" target="_blank" rel="noopener">WhatsApp 0823-3273-4002</a></p><p class="endask">Yuk, bagikan game buatan Bapak/Ibu agar dimainkan murid di sekolah lain:</p><span class="endlinks"><a id="endSite" class="elink ym" href="https://yukmain.id" target="_blank" rel="noopener"></a><a class="elink tn" href="https://taneyan.com" target="_blank" rel="noopener">taneyan.com</a></span><p class="endcv">Ingin kenal lebih dekat? Ini CV lengkap saya: <a class="elink cv" href="https://yukmain.id/cv" target="_blank" rel="noopener">yukmain.id/cv</a></p></div></div><div class="row"><button class="btn" data-go="0">Kembali ke peta</button><button class="btn gold" id="replay">Main lagi</button></div></div>
       </div>
     </section>
   </main>
@@ -437,10 +464,10 @@
   <div class="row" style="justify-content:flex-end"><button class="btn" id="mClose">Tutup</button></div>
 </dialog>
 
-<script src="js/data.js"></script>
-<script src="js/prompt.js"></script>
-<script src="js/engine.js"></script>
-<script src="js/demos.js"></script>
-<script src="js/app.js"></script>
+<script src="js/data.js?v=20261222"></script>
+<script src="js/prompt.js?v=20261222"></script>
+<script src="js/engine.js?v=20261222"></script>
+<script src="js/demos.js?v=20261222"></script>
+<script src="js/app.js?v=20261222"></script>
 </body>
 </html>

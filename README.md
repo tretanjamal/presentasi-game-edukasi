@@ -17,5 +17,9 @@ Repo `tretanjamal/yukmain` menyalin repo ini ke folder `/presentasi-game-edukasi
 
 Setelah mengubah presentasi: commit dan push repo ini, lalu jalankan workflow di atas (atau tunggu pukul 03.00 WIB).
 
+Server menyimpan CSS dan JS sampai 4 jam. Setiap kali mengubahnya, naikkan angka `?v=` di `index.html` supaya pengunjung langsung mendapat versi baru.
+
+Video di tab Kirim karya (`assets/video/tutor-taneyan.mp4`) adalah salinan video panduan Taneyan. Bila videonya diganti, sesuaikan detik `t` di `KIRIM` (`js/data.js`).
+
 ## Isi
 `index.html` panggung · `css/style.css` gaya · `js/engine.js` alat bantu, suara, efek · `js/data.js` isi materi · `js/prompt.js` pembentuk prompt babak Boss · `js/demos.js` contoh mini-game · `js/app.js` navigasi dan tiap level · `assets/` gambar, ikon, kode QR, suara · `tools/` pembuat aset.

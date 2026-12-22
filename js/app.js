@@ -1,7 +1,7 @@
 /* Logika presentasi: status, navigasi, dan setiap level. */
 (function(){
 const {$,$$,esc,ic,RM}=GE.u;
-const {SL,BD,POLL,Q,TEAMS,CH,LP,G,MODES,ING,ROAD,AIS,CR,FX,TEMA,UMPAN,TIPS,DS,F0,GEN,GAYA,LEVELS,FIT,CV,YM,MITOS,BLOOM,JUICE,TN,MISI,NEED,MOTIV,FB,REFL,KASUS}=GE.data;
+const {SL,BD,POLL,Q,TEAMS,CH,LP,G,MODES,ING,ROAD,AIS,CR,FX,TEMA,UMPAN,TIPS,DS,F0,GEN,GAYA,LEVELS,FIT,CV,YM,MITOS,BLOOM,JUICE,TN,MISI,NEED,MOTIV,FB,REFL,KASUS,PAKAI,KIRIM}=GE.data;
 const A=GE.audio,FXL=GE.fx;
 
 /* ---------- state ---------- */
@@ -13,7 +13,9 @@ let S=D0(),SET={...DS};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 try{Object.assign(SET,JSON.parse(localStorage.getItem(KS)||'{}'))}catch(e){}
 if(SET.nm==='Jamaluddin, S.Pd.I, M.Pd.')SET.nm='Jamaluddin';if(!SET.codeHash)SET.codeHash=DS.codeHash;
-function fixState(){S.form={...F0,...S.form};if(!GEN.some(g=>g.id===S.form.jenis))S.form.jenis=F0.jenis;if(!Array.isArray(S.form.fit))S.form.fit=[...F0.fit];S.tq={...TQ0(),...S.tq};if(!Array.isArray(S.tq.pick))S.tq=TQ0();if(S.fx<0)S.fx=0}
+/* contoh materi bawaan versi lama: dikosongkan bila belum diubah pengunjung */
+const MATERI_LAMA='kulit pisang: organik\nbotol plastik: anorganik\ndaun kering: organik\nkaleng minuman: anorganik\nsisa nasi: organik\nkantong kresek: anorganik\nranting pohon: organik\nbotol kaca: anorganik\nkulit telur: organik\ngelas plastik: anorganik\ntulang ikan: organik\nban bekas: anorganik';
+function fixState(){S.form={...F0,...S.form};if(S.form.materi&&MATERI_LAMA.startsWith(S.form.materi.trim()))S.form.materi='';if(!GEN.some(g=>g.id===S.form.jenis))S.form.jenis=F0.jenis;if(!Array.isArray(S.form.fit))S.form.fit=[...F0.fit];S.tq={...TQ0(),...S.tq};if(!Array.isArray(S.tq.pick))S.tq=TQ0();if(S.fx<0)S.fx=0}
 fixState();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const saveSet=()=>{try{localStorage.setItem(KS,JSON.stringify(SET))}catch(e){}};
@@ -43,13 +45,13 @@ function renderTabs(){$('#tabs').innerHTML=SL.map((s,j)=>`<button class="tab${j<
 
 /* ---------- navigation ---------- */
 let busy=false;
-function show(n){S.i=n;S.max=Math.max(S.max,n);$$('.slide').forEach((s,j)=>s.classList.toggle('on',j===n));
+function show(n){if(SL[n].id!=='kirim')tutorStop();S.i=n;S.max=Math.max(S.max,n);$$('.slide').forEach((s,j)=>s.classList.toggle('on',j===n));
  const id=SL[n].id,boss=id==='boss';$('#stage').classList.toggle('sunset',boss);$('#app').classList.toggle('sunset',boss);$('#stage').style.setProperty('--p',n);
  const sl=$$('.slide')[n];if(sl)sl.scrollTop=0;
  if(location.hash.slice(1)!==id){try{history.replaceState(null,'','#'+id)}catch(e){}}
  renderHud();renderTabs();
  if(id==='selesai'){renderEnd();setTimeout(()=>FXL.confetti(160),300)}
- if(n===0)drawMap();if(id==='alur')requestAnimationFrame(placeBuki);if(id==='misi')renderMisi();if(id==='boss'){bossGate();pullSet()}if(id==='cv')renderCV();if(id==='main'){if(S.tq.go&&!S.tq.rev&&!S.tq.done)S.tq.t0=Date.now();renderQuiz();armTimer()}else{clearTimeout(qT);stopCount()}refit();setTimeout(refit,700);save()}
+ if(n===0)drawMap();if(id==='alur')requestAnimationFrame(placeBuki);if(id==='misi')renderMisi();if(id==='boss'){bossGate();pullSet()}if(id==='cv')renderCV();if(id==='pakai')renderPakai();if(id==='main'){if(S.tq.go&&!S.tq.rev&&!S.tq.done)S.tq.t0=Date.now();renderQuiz();armTimer()}else{clearTimeout(qT);stopCount()}refit();setTimeout(refit,700);save()}
 function go(n){n=Math.max(0,Math.min(SL.length-1,n));if(n===S.i||busy)return;if(RM){sfx('select');show(n);return}
  busy=true;sfx('whoosh');$('#wNum').textContent=SL[n].card;$('#wTitle').textContent=SL[n].lv;const w=$('#wipe');w.className='in';
  setTimeout(()=>show(n),420);setTimeout(()=>{w.className=''},980);setTimeout(()=>{busy=false},1320)}
@@ -304,7 +306,7 @@ function renderBoss(){const f=S.form,g=gen(),md=MODES[+f.mode]||MODES[0],n=fille
  const mt=String(f.materi).trim(),fit=f.fit.map(i=>FIT[i]).filter(Boolean).map(x=>x.n),cu=String(f.custom||'').trim();
  $('#cartLbl').innerHTML=`<h3>${esc(g.n)}: ${esc(f.tema||'tema bebas')}</h3><div class="lbl"><p><b>Layar:</b> 16:9, 1920×1080</p><p><b>Main:</b> ${esc(md.n)}</p><p><b>Gaya:</b> ${esc((GAYA[+f.gaya]||GAYA[0]).n)}</p><p><b>Panjang:</b> ${esc((LEVELS[+f.level]||LEVELS[0]).n)}</p><p class="w"><b>Materi:</b> ${mt?mt.split('\n').filter(x=>x.trim()).length+' butir dari guru':'dibuat AI, diperiksa guru'} · <b>Fitur:</b> ${fit.length?esc(fit.join(', ')):'standar'}${cu?' + instruksi khusus':''}</p></div>`;
  const ct=GE.prompt.catatan(f);$('#bossNote').hidden=!ct.length;$('#bossNote').textContent=ct.join(' ');
- $('#f-tambah').checked=!!f.tambah;
+ $('#f-tambah').checked=!!f.tambah;$('.bossg .cek').hidden=!mt;
  renderPromptBox()}
 function renderPromptBox(){const man=S.manual!=null,t=curPrompt();$('#bossOut').hidden=man;$('#bossEdit').hidden=!man;$('#manNote').hidden=!man;$('#autoBoss').hidden=!man;$('#editBoss').hidden=man;
  $('#pTag').textContent=man?'Prompt manual':'Prompt studio, siap tempel';if(man){if($('#bossEdit').value!==t)$('#bossEdit').value=t}else $('#bossOut').textContent=t;
@@ -361,6 +363,23 @@ function stepNext(){if(SL[S.i].id==='cv'&&!busy){if(S.cvT===0&&S.cvY<cvLast()){S
 function stepPrev(){if(SL[S.i].id==='cv'&&!busy){if(S.cvT>0){S.cvT--;if(S.cvT===0)S.cvY=cvLast();sfx('select');renderCV();save();return}if(S.cvY>0){S.cvY--;sfx('jump');renderCV();save();return}}
  if(SL[S.i].id==='alur'&&!busy&&S.step>0){setStep(S.step-1);return}
  const n=S.i-1;if(SL[n]&&SL[n].id==='cv'){S.cvT=CVT.length-1;renderCV()}if(SL[n]&&SL[n].id==='alur'){S.step=ROAD.length-1;S.stepMax=Math.max(S.stepMax,S.step);renderRoad()}go(n)}
+
+/* ---------- Pakai prompt di Gemini, ChatGPT, Claude ---------- */
+$('#aiCards').innerHTML=PAKAI.map(p=>`<div class="panel aic ${p.k}"><div class="aih"><div><h3>${p.n}</h3><small>${esc(p.a)}</small></div><a class="btn" href="https://${p.u}" target="_blank" rel="noopener">Buka</a></div><ol>${p.l.map((x,i)=>`<li><span class="kn">${i+1}</span><span>${x}</span></li>`).join('')}</ol><p class="ainote">${esc(p.c)}</p></div>`).join('');
+function renderPakai(){const b=bossOpen();$('#pakaiCopy').textContent=b?'Salin prompt saya':'Buka babak Boss'}
+$('#pakaiCopy').onclick=()=>{if(bossOpen())copyText(curPrompt());else go(SL.findIndex(s=>s.id==='boss'))};
+
+/* ---------- Kirim karya: langkah dan video tutor ---------- */
+const tv=$('#tutorVid');let musikJeda=false;
+$('#kirimSteps').innerHTML=KIRIM.map((k,i)=>{const isi=`<span class="kn">${i+1}</span><span class="klt"><b>${esc(k.n)}</b><span>${esc(k.d)}</span></span>`,m=k.t&&Math.floor(k.t/60)+':'+String(Math.floor(k.t%60)).padStart(2,'0');
+ return `<li>${k.t?`<button type="button" data-t="${k.t}" aria-label="${esc(k.n)}. ${esc(k.d)} Putar video dari ${m}">${isi}<span class="kp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${m}</span></button>`:`<div>${isi}</div>`}</li>`}).join('');
+function tutorStop(){if(!tv.paused)tv.pause()}
+$('#kirimSteps').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const main=()=>{tv.currentTime=+b.dataset.t;tv.play().catch(()=>{})};
+ if(tv.readyState)main();else{tv.addEventListener('loadedmetadata',main,{once:true});tv.preload='auto';tv.load()}});
+tv.addEventListener('timeupdate',()=>{const t=tv.currentTime+.05,usai=t>=148.4&&t<157;let k=-1;KIRIM.forEach((x,i)=>{if(x.t&&t>=x.t)k=i});if(t>=148.4)k=-1;$$('#kirimSteps li').forEach((l,i)=>l.classList.toggle('on',i===k));$('#kirimUsai').classList.toggle('on',usai)});
+/* musik latar berhenti selama video berbunyi, lalu lanjut lagi */
+tv.addEventListener('play',()=>{if(A.musicOn){musikJeda=true;A.music(false)}});
+tv.addEventListener('pause',()=>{if(tv.seeking||!musikJeda)return;musikJeda=false;if(S.music)A.music(true)});
 
 /* ---------- Taneyan ---------- */
 function renderTN(){$('#tnStats').innerHTML=TN.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
