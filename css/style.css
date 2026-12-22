@@ -1158,3 +1158,18 @@ img{-webkit-user-drag:none}
 #s-prompt .recipe span{padding:.22rem .5rem .22rem .7rem;margin-bottom:.3rem}
 /* v12: Pakai prompt, unduh file langsung */
 .aij{display:flex;align-items:center;justify-content:space-between;gap:.7rem;min-height:44px}
+/* v13: kode QR presensi di tab Selesai */
+.endkiri{display:grid;gap:1rem;align-content:space-between;min-width:0}
+.endgrid.adaqr{display:grid;grid-template-columns:minmax(0,1fr) 17.5rem;gap:1rem;align-items:stretch}
+.presensi[hidden]{display:none}
+.presensi{display:grid;justify-items:center;align-content:center;gap:.5rem;text-align:center;padding:.9rem 1rem;border-top:6px solid var(--gold2)}
+.presensi h3{font-size:1.45rem}
+.presensi img{width:14rem;height:14rem;border-radius:12px}
+.presensi p{font-weight:700;line-height:1.25}
+.presensi a.btn{text-decoration:none;color:inherit}
+.ferr{color:var(--red2,#c62828);font-weight:700;font-size:.9rem}
+.ferr:empty{display:none}
+@media(max-width:860px){.endgrid.adaqr{grid-template-columns:minmax(0,1fr)}}
+#dlgSet{padding-block:1rem}
+#dlgSet .form{gap:.45rem .8rem}
+#dlgSet .setmode{margin-block:.6rem}

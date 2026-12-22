@@ -28,8 +28,14 @@ let PW='',KODE='',lastPull=0;
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const sha=async v=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(v))));
 async function apiPost(p){if(!API)return null;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),signal:ac.signal});return await r.json()}catch(e){return null}finally{clearTimeout(tm)}}
+/* Apps Script hanya menyimpan kunci yang dikenalnya, jadi tautan presensi menumpang di baris situs:
+   "yukmain.id | presensi: https://…". Tanpa penanda itu, dipakai tautan bawaan DS.presensi. */
+const kemasSitus=(site,pr)=>`${site.split('|')[0].trim()} | presensi: ${pr}`;
+const bukaSitus=v=>{const m=String(v).match(/^([^|]*)\|\s*presensi:\s*(\S*)\s*$/);return m?{site:m[1].trim()||DS.site,presensi:m[2]}:{site:v}};
+/* tautan baku http(s), '' bila kosong, null bila tidak sah */
+function tautan(v){v=String(v||'').trim();if(!v)return '';if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v;try{const u=new URL(v);return /^https?:$/.test(u.protocol)&&u.hostname.includes('.')&&!/\s/.test(v)?u.href:null}catch(e){return null}}
 function setOnline(p,keep){if(!p||!p.ok)return;const o={};['ev','nm','nick','roles','stats','site'].forEach(k=>{if(typeof p[k]==='string'&&p[k].trim())o[k]=p[k]});
- const prev=SET.codeHash;SET={...DS,...o,codeHash:p.codeHash||DS.codeHash};if(!keep)try{localStorage.setItem(KO,JSON.stringify({...o,codeHash:p.codeHash||'',ok:true}))}catch(e){}
+ const prev=SET.codeHash;SET={...DS,...o,...(o.site?bukaSitus(o.site):{}),codeHash:p.codeHash||DS.codeHash};if(!keep)try{localStorage.setItem(KO,JSON.stringify({...o,codeHash:p.codeHash||'',ok:true}))}catch(e){}
  try{applySet();if(prev!==SET.codeHash||SL[S.i].id==='boss')bossGate()}catch(e){}}
 async function pullSet(force){if(!API||navigator.onLine===false)return;if(!force&&Date.now()-lastPull<15000)return;lastPull=Date.now();
  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(API,{cache:'no-store',signal:ac.signal});setOnline(await r.json())}catch(e){}finally{clearTimeout(tm)}}
@@ -95,15 +101,17 @@ function applySet(){greet();
  $('#evName').textContent=SET.ev;$('#gateEv').textContent=SET.ev;$('#cvName').textContent=SET.nm;$('#cvNick').textContent=SET.nick+' · '+(SET.roles.split('\n')[0]||'');$('#hudName').textContent=SET.nick;$('#plateName').textContent=SET.nm;$('#p1name').textContent=SET.nm;$('#p1nick').textContent=SET.nick;$('#endName').textContent=SET.nm+' ('+SET.nick+')';
  $('#p1roles').innerHTML=SET.roles.split('\n').filter(x=>x.trim()).map(r=>`<li>${esc(r)}</li>`).join('');
  $('#p1kontak').innerHTML=(DS.kontak||[]).map(k=>`<a class="kt kt-${k.id}" href="${esc(k.url)}" target="_blank" rel="noopener"><span class="ki">${KIC[k.id]||''}</span><span class="kx"><small>${esc(k.nm)}</small><b>${esc(k.h)}</b></span></a>`).join('');
- const site=SET.site.trim().replace(/^https?:\/\//,'');$$('.siteTxt').forEach(e=>e.textContent=site);const a=$('#endSite');a.textContent=site;a.href='https://'+site}
+ const site=SET.site.trim().replace(/^https?:\/\//,'');$$('.siteTxt').forEach(e=>e.textContent=site);const a=$('#endSite');a.textContent=site;a.href='https://'+site;renderPresensi()}
+function renderPresensi(){const u=tautan(SET.presensi)||'',q=u&&GE.qr(u),k=$('#presensi');k.hidden=!q;$('#endGrid').classList.toggle('adaqr',!!q);if(!q)return;const g=$('#presQr');if(g.dataset.u!==u){g.dataset.u=u;g.src=q;$('#presLink').href=u}if(SL[S.i].id==='selesai')refit()}
 const dlgSet=$('#dlgSet');
-function openSet(){$('#s-ev').value=SET.ev;$('#s-nm').value=SET.nm;$('#s-nick').value=SET.nick;$('#s-roles').value=SET.roles;$('#s-site').value=SET.site;$('#s-code').value=KODE||'';$('#s-code').placeholder=KODE?'':'Kosongkan bila kode tidak diganti';$('#setMode').textContent=API?'Tersimpan di Spreadsheet: berlaku untuk semua perangkat yang membuka presentasi.':'Tersimpan di browser ini saja.';$('#setMode').classList.toggle('on',!!API);dlgSet.showModal()}
+function openSet(){$('#s-ev').value=SET.ev;$('#s-nm').value=SET.nm;$('#s-nick').value=SET.nick;$('#s-roles').value=SET.roles;$('#s-site').value=SET.site;$('#s-pres').value=SET.presensi||'';$('#presErr').textContent='';$('#s-code').value=KODE||'';$('#s-code').placeholder=KODE?'':'Kosongkan bila kode tidak diganti';$('#setMode').textContent=API?'Tersimpan di Spreadsheet: berlaku untuk semua perangkat yang membuka presentasi.':'Tersimpan di browser ini saja.';$('#setMode').classList.toggle('on',!!API);dlgSet.showModal()}
 $('#bSet').onclick=()=>{if(API?PW:sessionStorage.getItem('ge-set-ok')){openSet();return}$('#pwIn').value='';$('#pwErr').textContent='';$('#dlgPw').showModal();setTimeout(()=>$('#pwIn').focus(),50)};
 $('#sCancel').onclick=()=>dlgSet.close();
 $('#sSave').onclick=async()=>{const bt=$('#sSave');if(bt.disabled)return;
- const d={ev:$('#s-ev').value,nm:$('#s-nm').value,nick:$('#s-nick').value,roles:$('#s-roles').value,stats:SET.stats||'',site:$('#s-site').value.trim()||'yukmain.id'};
+ const pres=tautan($('#s-pres').value),galat=pres===null?'Tautan presensi belum benar. Contoh: https://forms.gle/abc123':pres&&!GE.qr(pres)?'Tautan presensi terlalu panjang. Pakai tautan pendek.':'';$('#presErr').textContent=galat;if(galat){$('#s-pres').focus();return}
+ const d={ev:$('#s-ev').value,nm:$('#s-nm').value,nick:$('#s-nick').value,roles:$('#s-roles').value,stats:SET.stats||'',site:$('#s-site').value.split('|')[0].trim()||'yukmain.id',presensi:pres};
  const code=$('#s-code').value.trim();
- if(API){bt.disabled=true;bt.textContent='Menyimpan…';const r=await apiPost({aksi:'simpan',sandi:PW,data:{...d,code}});bt.disabled=false;bt.textContent='Simpan';
+ if(API){bt.disabled=true;bt.textContent='Menyimpan…';const r=await apiPost({aksi:'simpan',sandi:PW,data:{...d,site:kemasSitus(d.site,pres),code}});bt.disabled=false;bt.textContent='Simpan';
   if(!r||!r.ok){FXL.toast('heart',(r&&r.pesan)||'Gagal menyimpan. Periksa internet lalu coba lagi.');if(r&&/sandi/i.test(r.pesan||''))PW='';return}
   KODE=r.code||code;setOnline(r);dlgSet.close();FXL.toast('coin','Disimpan. Berlaku untuk semua perangkat');return}
  SET={...d,codeHash:code?await sha(norm(code)):SET.codeHash};if(code)KODE=code;bossGate();saveSet();applySet();dlgSet.close();FXL.toast('coin','Pengaturan disimpan di browser ini')};
@@ -555,10 +563,10 @@ document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase(),c=e.ct
  if(dev||cp){e.preventDefault();e.stopPropagation()}},true);
 /* kode QR: klik untuk memperbesar */
 (()=>{const d=$('#dlgQr');if(!d)return;
- const qs='img[src*="assets/img/qr-"]';
+ const qs='img[src*="assets/img/qr-"],#presQr';
  const mark=()=>$$(qs).forEach(i=>{if(i.closest('#dlgQr'))return;i.classList.add('qrzoom');i.tabIndex=0;i.setAttribute('role','button');i.title='Klik untuk memperbesar'});
  mark();
- const open=i=>{const u=(i.alt.match(/menuju\s+(\S+)/)||[])[1]||'';$('img',d).src=i.src;$('img',d).alt=i.alt;$('.qrzurl',d).textContent=u;d.showModal()};
+ const open=i=>{const u=i.dataset.cap||(i.alt.match(/menuju\s+(\S+)/)||[])[1]||'';$('img',d).src=i.src;$('img',d).alt=i.alt;$('.qrzurl',d).textContent=u;d.showModal()};
  document.addEventListener('click',e=>{const i=e.target.closest(qs);if(i&&!i.closest('#dlgQr')){e.preventDefault();e.stopPropagation();open(i)}},true);
  document.addEventListener('keydown',e=>{const i=e.target.closest&&e.target.closest(qs);if(i&&!i.closest('#dlgQr')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();open(i)}},true);
  d.addEventListener('click',()=>d.close());

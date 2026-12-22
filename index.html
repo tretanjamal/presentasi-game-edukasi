@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261222e">
+<link rel="stylesheet" href="css/style.css?v=20261222f">
 </head>
 <body>
 <div id="app">
@@ -392,12 +392,16 @@
           <div><h1 class="logo">Level selesai!</h1><p class="lead onsky" style="margin-top:.5rem">Terima kasih, Bapak/Ibu. Game pertama tidak harus sempurna. Yang penting dimainkan murid di kelas.</p></div>
           <div class="coinbig"><span>Koin kelas</span><b><svg class="ic"><use href="#i-coin"/></svg><span id="endCoin">0</span></b></div>
         </div>
+        <div class="endgrid" id="endGrid"><div class="endkiri">
         <div class="take">
           <div class="panel"><span class="n">1</span><p>Mulai dari tujuan belajar, bukan dari alat.</p></div>
           <div class="panel"><span class="n">2</span><p>Prompt yang lengkap, termasuk cara main di kelas.</p></div>
           <div class="panel"><span class="n">3</span><p>Periksa isinya, uji ke murid, lalu perbaiki.</p></div>
         </div>
         <div><h3 class="onsky" style="margin-bottom:.55rem">Lencana yang terbuka</h3><div class="badges" id="badges"></div></div>
+        </div>
+        <div class="panel presensi" id="presensi" hidden><h3>Presensi</h3><img id="presQr" alt="Kode QR daftar hadir" data-cap="Pindai untuk mengisi daftar hadir"><p>Pindai untuk mengisi daftar hadir</p><a class="btn gold" id="presLink" target="_blank" rel="noopener">Buka formulir</a></div>
+        </div>
         <div class="panel contact"><div class="me"><img src="assets/img/foto.webp" alt=""><div class="metxt"><p class="endwho"><b id="endName"></b><a class="elink wa" href="https://wa.me/6282332734002" target="_blank" rel="noopener">WhatsApp 0823-3273-4002</a></p><p class="endask">Yuk, bagikan game buatan Bapak/Ibu agar dimainkan murid di sekolah lain:</p><span class="endlinks"><a id="endSite" class="elink ym" href="https://yukmain.id" target="_blank" rel="noopener"></a><a class="elink tn" href="https://taneyan.com" target="_blank" rel="noopener">taneyan.com</a></span><p class="endcv">Ingin kenal lebih dekat? Ini CV lengkap saya: <a class="elink cv" href="https://yukmain.id/cv" target="_blank" rel="noopener">yukmain.id/cv</a></p></div></div><div class="row"><button class="btn" data-go="0">Kembali ke peta</button><button class="btn gold" id="replay">Main lagi</button></div></div>
       </div>
     </section>
@@ -452,6 +456,7 @@
     <label class="f full">Peran <small>(satu baris satu peran)</small><textarea id="s-roles" rows="3"></textarea></label>
     <label class="f">Situs<input id="s-site"></label>
     <label class="f">Kode babak Boss<input id="s-code" autocomplete="off"></label>
+    <label class="f full">Tautan presensi <small>(menjadi kode QR di tab Selesai; kosongkan untuk menyembunyikan)</small><input id="s-pres" type="url" inputmode="url" autocomplete="off" placeholder="https://"><span class="ferr" id="presErr" role="alert"></span></label>
   </div>
   <p class="setmode" id="setMode"></p>
   <div class="row" style="justify-content:space-between"><button class="btn" id="sReset">Hapus progres</button><div class="row"><button class="btn" id="sCancel">Batal</button><button class="btn gold" id="sSave">Simpan</button></div></div>
@@ -464,10 +469,11 @@
   <div class="row" style="justify-content:flex-end"><button class="btn" id="mClose">Tutup</button></div>
 </dialog>
 
-<script src="js/data.js?v=20261222e"></script>
-<script src="js/prompt.js?v=20261222e"></script>
-<script src="js/engine.js?v=20261222e"></script>
-<script src="js/demos.js?v=20261222e"></script>
-<script src="js/app.js?v=20261222e"></script>
+<script src="js/data.js?v=20261222f"></script>
+<script src="js/prompt.js?v=20261222f"></script>
+<script src="js/qr.js?v=20261222f"></script>
+<script src="js/engine.js?v=20261222f"></script>
+<script src="js/demos.js?v=20261222f"></script>
+<script src="js/app.js?v=20261222f"></script>
 </body>
 </html>
